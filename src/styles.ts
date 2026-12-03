@@ -355,7 +355,14 @@ export const styles = css`
     display: flex;
     flex-direction: column;
     gap: 16px;
-    padding: 0 24px 24px;
+  }
+
+  .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
   }
 
   .dialog-fields {

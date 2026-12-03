@@ -1,4 +1,4 @@
-function t(t,e,i,s){var r,a=arguments.length,o=a<3?e:null===s?s=Object.getOwnPropertyDescriptor(e,i):s;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)o=Reflect.decorate(t,e,i,s);else for(var n=t.length-1;n>=0;n--)(r=t[n])&&(o=(a<3?r(o):a>3?r(e,i,o):r(e,i))||o);return a>3&&o&&Object.defineProperty(e,i,o),o}"function"==typeof SuppressedError&&SuppressedError;const e=globalThis,i=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,s=Symbol(),r=new WeakMap;let a=class{constructor(t,e,i){if(this._$cssResult$=!0,i!==s)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=e}get styleSheet(){let t=this.o;const e=this.t;if(i&&void 0===t){const i=void 0!==e&&1===e.length;i&&(t=r.get(e)),void 0===t&&((this.o=t=new CSSStyleSheet).replaceSync(this.cssText),i&&r.set(e,t))}return t}toString(){return this.cssText}};const o=(t,...e)=>{const i=1===t.length?t[0]:e.reduce((e,i,s)=>e+(t=>{if(!0===t._$cssResult$)return t.cssText;if("number"==typeof t)return t;throw Error("Value passed to 'css' function must be a 'css' function result: "+t+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(i)+t[s+1],t[0]);return new a(i,t,s)},n=i?t=>t:t=>t instanceof CSSStyleSheet?(t=>{let e="";for(const i of t.cssRules)e+=i.cssText;return(t=>new a("string"==typeof t?t:t+"",void 0,s))(e)})(t):t,{is:c,defineProperty:d,getOwnPropertyDescriptor:l,getOwnPropertyNames:h,getOwnPropertySymbols:p,getPrototypeOf:u}=Object,g=globalThis,m=g.trustedTypes,v=m?m.emptyScript:"",f=g.reactiveElementPolyfillSupport,_=(t,e)=>t,y={toAttribute(t,e){switch(e){case Boolean:t=t?v:null;break;case Object:case Array:t=null==t?t:JSON.stringify(t)}return t},fromAttribute(t,e){let i=t;switch(e){case Boolean:i=null!==t;break;case Number:i=null===t?null:Number(t);break;case Object:case Array:try{i=JSON.parse(t)}catch(t){i=null}}return i}},b=(t,e)=>!c(t,e),w={attribute:!0,type:String,converter:y,reflect:!1,useDefault:!1,hasChanged:b};Symbol.metadata??=Symbol("metadata"),g.litPropertyMetadata??=new WeakMap;let $=class extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,e=w){if(e.state&&(e.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(t)&&((e=Object.create(e)).wrapped=!0),this.elementProperties.set(t,e),!e.noAccessor){const i=Symbol(),s=this.getPropertyDescriptor(t,i,e);void 0!==s&&d(this.prototype,t,s)}}static getPropertyDescriptor(t,e,i){const{get:s,set:r}=l(this.prototype,t)??{get(){return this[e]},set(t){this[e]=t}};return{get:s,set(e){const a=s?.call(this);r?.call(this,e),this.requestUpdate(t,a,i)},configurable:!0,enumerable:!0}}static getPropertyOptions(t){return this.elementProperties.get(t)??w}static _$Ei(){if(this.hasOwnProperty(_("elementProperties")))return;const t=u(this);t.finalize(),void 0!==t.l&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties)}static finalize(){if(this.hasOwnProperty(_("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(_("properties"))){const t=this.properties,e=[...h(t),...p(t)];for(const i of e)this.createProperty(i,t[i])}const t=this[Symbol.metadata];if(null!==t){const e=litPropertyMetadata.get(t);if(void 0!==e)for(const[t,i]of e)this.elementProperties.set(t,i)}this._$Eh=new Map;for(const[t,e]of this.elementProperties){const i=this._$Eu(t,e);void 0!==i&&this._$Eh.set(i,t)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(t){const e=[];if(Array.isArray(t)){const i=new Set(t.flat(1/0).reverse());for(const t of i)e.unshift(n(t))}else void 0!==t&&e.push(n(t));return e}static _$Eu(t,e){const i=e.attribute;return!1===i?void 0:"string"==typeof i?i:"string"==typeof t?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(t=>this.enableUpdating=t),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(t=>t(this))}addController(t){(this._$EO??=new Set).add(t),void 0!==this.renderRoot&&this.isConnected&&t.hostConnected?.()}removeController(t){this._$EO?.delete(t)}_$E_(){const t=new Map,e=this.constructor.elementProperties;for(const i of e.keys())this.hasOwnProperty(i)&&(t.set(i,this[i]),delete this[i]);t.size>0&&(this._$Ep=t)}createRenderRoot(){const t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return((t,s)=>{if(i)t.adoptedStyleSheets=s.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(const i of s){const s=document.createElement("style"),r=e.litNonce;void 0!==r&&s.setAttribute("nonce",r),s.textContent=i.cssText,t.appendChild(s)}})(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(t=>t.hostConnected?.())}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach(t=>t.hostDisconnected?.())}attributeChangedCallback(t,e,i){this._$AK(t,i)}_$ET(t,e){const i=this.constructor.elementProperties.get(t),s=this.constructor._$Eu(t,i);if(void 0!==s&&!0===i.reflect){const r=(void 0!==i.converter?.toAttribute?i.converter:y).toAttribute(e,i.type);this._$Em=t,null==r?this.removeAttribute(s):this.setAttribute(s,r),this._$Em=null}}_$AK(t,e){const i=this.constructor,s=i._$Eh.get(t);if(void 0!==s&&this._$Em!==s){const t=i.getPropertyOptions(s),r="function"==typeof t.converter?{fromAttribute:t.converter}:void 0!==t.converter?.fromAttribute?t.converter:y;this._$Em=s;const a=r.fromAttribute(e,t.type);this[s]=a??this._$Ej?.get(s)??a,this._$Em=null}}requestUpdate(t,e,i){if(void 0!==t){const s=this.constructor,r=this[t];if(i??=s.getPropertyOptions(t),!((i.hasChanged??b)(r,e)||i.useDefault&&i.reflect&&r===this._$Ej?.get(t)&&!this.hasAttribute(s._$Eu(t,i))))return;this.C(t,e,i)}!1===this.isUpdatePending&&(this._$ES=this._$EP())}C(t,e,{useDefault:i,reflect:s,wrapped:r},a){i&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,a??e??this[t]),!0!==r||void 0!==a)||(this._$AL.has(t)||(this.hasUpdated||i||(e=void 0),this._$AL.set(t,e)),!0===s&&this._$Em!==t&&(this._$Eq??=new Set).add(t))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(t){Promise.reject(t)}const t=this.scheduleUpdate();return null!=t&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[t,e]of this._$Ep)this[t]=e;this._$Ep=void 0}const t=this.constructor.elementProperties;if(t.size>0)for(const[e,i]of t){const{wrapped:t}=i,s=this[e];!0!==t||this._$AL.has(e)||void 0===s||this.C(e,void 0,i,s)}}let t=!1;const e=this._$AL;try{t=this.shouldUpdate(e),t?(this.willUpdate(e),this._$EO?.forEach(t=>t.hostUpdate?.()),this.update(e)):this._$EM()}catch(e){throw t=!1,this._$EM(),e}t&&this._$AE(e)}willUpdate(t){}_$AE(t){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(t)),this.updated(t)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return!0}update(t){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM()}updated(t){}firstUpdated(t){}};$.elementStyles=[],$.shadowRootOptions={mode:"open"},$[_("elementProperties")]=new Map,$[_("finalized")]=new Map,f?.({ReactiveElement:$}),(g.reactiveElementVersions??=[]).push("2.1.1");const x=globalThis,k=x.trustedTypes,A=k?k.createPolicy("lit-html",{createHTML:t=>t}):void 0,E="$lit$",S=`lit$${Math.random().toFixed(9).slice(2)}$`,C="?"+S,O=`<${C}>`,D=document,P=()=>D.createComment(""),T=t=>null===t||"object"!=typeof t&&"function"!=typeof t,N=Array.isArray,z="[ \t\n\f\r]",U=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,M=/-->/g,R=/>/g,F=RegExp(`>|${z}(?:([^\\s"'>=/]+)(${z}*=${z}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),H=/'/g,j=/"/g,L=/^(?:script|style|textarea|title)$/i,I=(t=>(e,...i)=>({_$litType$:t,strings:e,values:i}))(1),q=Symbol.for("lit-noChange"),B=Symbol.for("lit-nothing"),V=new WeakMap,W=D.createTreeWalker(D,129);function Y(t,e){if(!N(t)||!t.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==A?A.createHTML(e):e}const Z=(t,e)=>{const i=t.length-1,s=[];let r,a=2===e?"<svg>":3===e?"<math>":"",o=U;for(let e=0;e<i;e++){const i=t[e];let n,c,d=-1,l=0;for(;l<i.length&&(o.lastIndex=l,c=o.exec(i),null!==c);)l=o.lastIndex,o===U?"!--"===c[1]?o=M:void 0!==c[1]?o=R:void 0!==c[2]?(L.test(c[2])&&(r=RegExp("</"+c[2],"g")),o=F):void 0!==c[3]&&(o=F):o===F?">"===c[0]?(o=r??U,d=-1):void 0===c[1]?d=-2:(d=o.lastIndex-c[2].length,n=c[1],o=void 0===c[3]?F:'"'===c[3]?j:H):o===j||o===H?o=F:o===M||o===R?o=U:(o=F,r=void 0);const h=o===F&&t[e+1].startsWith("/>")?" ":"";a+=o===U?i+O:d>=0?(s.push(n),i.slice(0,d)+E+i.slice(d)+S+h):i+S+(-2===d?e:h)}return[Y(t,a+(t[i]||"<?>")+(2===e?"</svg>":3===e?"</math>":"")),s]};class K{constructor({strings:t,_$litType$:e},i){let s;this.parts=[];let r=0,a=0;const o=t.length-1,n=this.parts,[c,d]=Z(t,e);if(this.el=K.createElement(c,i),W.currentNode=this.el.content,2===e||3===e){const t=this.el.content.firstChild;t.replaceWith(...t.childNodes)}for(;null!==(s=W.nextNode())&&n.length<o;){if(1===s.nodeType){if(s.hasAttributes())for(const t of s.getAttributeNames())if(t.endsWith(E)){const e=d[a++],i=s.getAttribute(t).split(S),o=/([.?@])?(.*)/.exec(e);n.push({type:1,index:r,name:o[2],strings:i,ctor:"."===o[1]?tt:"?"===o[1]?et:"@"===o[1]?it:X}),s.removeAttribute(t)}else t.startsWith(S)&&(n.push({type:6,index:r}),s.removeAttribute(t));if(L.test(s.tagName)){const t=s.textContent.split(S),e=t.length-1;if(e>0){s.textContent=k?k.emptyScript:"";for(let i=0;i<e;i++)s.append(t[i],P()),W.nextNode(),n.push({type:2,index:++r});s.append(t[e],P())}}}else if(8===s.nodeType)if(s.data===C)n.push({type:2,index:r});else{let t=-1;for(;-1!==(t=s.data.indexOf(S,t+1));)n.push({type:7,index:r}),t+=S.length-1}r++}}static createElement(t,e){const i=D.createElement("template");return i.innerHTML=t,i}}function J(t,e,i=t,s){if(e===q)return e;let r=void 0!==s?i._$Co?.[s]:i._$Cl;const a=T(e)?void 0:e._$litDirective$;return r?.constructor!==a&&(r?._$AO?.(!1),void 0===a?r=void 0:(r=new a(t),r._$AT(t,i,s)),void 0!==s?(i._$Co??=[])[s]=r:i._$Cl=r),void 0!==r&&(e=J(t,r._$AS(t,e.values),r,s)),e}class G{constructor(t,e){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=e}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){const{el:{content:e},parts:i}=this._$AD,s=(t?.creationScope??D).importNode(e,!0);W.currentNode=s;let r=W.nextNode(),a=0,o=0,n=i[0];for(;void 0!==n;){if(a===n.index){let e;2===n.type?e=new Q(r,r.nextSibling,this,t):1===n.type?e=new n.ctor(r,n.name,n.strings,this,t):6===n.type&&(e=new st(r,this,t)),this._$AV.push(e),n=i[++o]}a!==n?.index&&(r=W.nextNode(),a++)}return W.currentNode=D,s}p(t){let e=0;for(const i of this._$AV)void 0!==i&&(void 0!==i.strings?(i._$AI(t,i,e),e+=i.strings.length-2):i._$AI(t[e])),e++}}class Q{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,e,i,s){this.type=2,this._$AH=B,this._$AN=void 0,this._$AA=t,this._$AB=e,this._$AM=i,this.options=s,this._$Cv=s?.isConnected??!0}get parentNode(){let t=this._$AA.parentNode;const e=this._$AM;return void 0!==e&&11===t?.nodeType&&(t=e.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,e=this){t=J(this,t,e),T(t)?t===B||null==t||""===t?(this._$AH!==B&&this._$AR(),this._$AH=B):t!==this._$AH&&t!==q&&this._(t):void 0!==t._$litType$?this.$(t):void 0!==t.nodeType?this.T(t):(t=>N(t)||"function"==typeof t?.[Symbol.iterator])(t)?this.k(t):this._(t)}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t))}_(t){this._$AH!==B&&T(this._$AH)?this._$AA.nextSibling.data=t:this.T(D.createTextNode(t)),this._$AH=t}$(t){const{values:e,_$litType$:i}=t,s="number"==typeof i?this._$AC(t):(void 0===i.el&&(i.el=K.createElement(Y(i.h,i.h[0]),this.options)),i);if(this._$AH?._$AD===s)this._$AH.p(e);else{const t=new G(s,this),i=t.u(this.options);t.p(e),this.T(i),this._$AH=t}}_$AC(t){let e=V.get(t.strings);return void 0===e&&V.set(t.strings,e=new K(t)),e}k(t){N(this._$AH)||(this._$AH=[],this._$AR());const e=this._$AH;let i,s=0;for(const r of t)s===e.length?e.push(i=new Q(this.O(P()),this.O(P()),this,this.options)):i=e[s],i._$AI(r),s++;s<e.length&&(this._$AR(i&&i._$AB.nextSibling,s),e.length=s)}_$AR(t=this._$AA.nextSibling,e){for(this._$AP?.(!1,!0,e);t!==this._$AB;){const e=t.nextSibling;t.remove(),t=e}}setConnected(t){void 0===this._$AM&&(this._$Cv=t,this._$AP?.(t))}}class X{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,e,i,s,r){this.type=1,this._$AH=B,this._$AN=void 0,this.element=t,this.name=e,this._$AM=s,this.options=r,i.length>2||""!==i[0]||""!==i[1]?(this._$AH=Array(i.length-1).fill(new String),this.strings=i):this._$AH=B}_$AI(t,e=this,i,s){const r=this.strings;let a=!1;if(void 0===r)t=J(this,t,e,0),a=!T(t)||t!==this._$AH&&t!==q,a&&(this._$AH=t);else{const s=t;let o,n;for(t=r[0],o=0;o<r.length-1;o++)n=J(this,s[i+o],e,o),n===q&&(n=this._$AH[o]),a||=!T(n)||n!==this._$AH[o],n===B?t=B:t!==B&&(t+=(n??"")+r[o+1]),this._$AH[o]=n}a&&!s&&this.j(t)}j(t){t===B?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"")}}class tt extends X{constructor(){super(...arguments),this.type=3}j(t){this.element[this.name]=t===B?void 0:t}}class et extends X{constructor(){super(...arguments),this.type=4}j(t){this.element.toggleAttribute(this.name,!!t&&t!==B)}}class it extends X{constructor(t,e,i,s,r){super(t,e,i,s,r),this.type=5}_$AI(t,e=this){if((t=J(this,t,e,0)??B)===q)return;const i=this._$AH,s=t===B&&i!==B||t.capture!==i.capture||t.once!==i.once||t.passive!==i.passive,r=t!==B&&(i===B||s);s&&this.element.removeEventListener(this.name,this,i),r&&this.element.addEventListener(this.name,this,t),this._$AH=t}handleEvent(t){"function"==typeof this._$AH?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t)}}class st{constructor(t,e,i){this.element=t,this.type=6,this._$AN=void 0,this._$AM=e,this.options=i}get _$AU(){return this._$AM._$AU}_$AI(t){J(this,t)}}const rt=x.litHtmlPolyfillSupport;rt?.(K,Q),(x.litHtmlVersions??=[]).push("3.3.1");const at=globalThis;class ot extends ${constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){const t=super.createRenderRoot();return this.renderOptions.renderBefore??=t.firstChild,t}update(t){const e=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(t),this._$Do=((t,e,i)=>{const s=i?.renderBefore??e;let r=s._$litPart$;if(void 0===r){const t=i?.renderBefore??null;s._$litPart$=r=new Q(e.insertBefore(P(),t),t,void 0,i??{})}return r._$AI(t),r})(e,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return q}}ot._$litElement$=!0,ot.finalized=!0,at.litElementHydrateSupport?.({LitElement:ot});const nt=at.litElementPolyfillSupport;nt?.({LitElement:ot}),(at.litElementVersions??=[]).push("4.2.1");const ct=t=>(e,i)=>{void 0!==i?i.addInitializer(()=>{customElements.define(t,e)}):customElements.define(t,e)},dt={attribute:!0,type:String,converter:y,reflect:!1,hasChanged:b},lt=(t=dt,e,i)=>{const{kind:s,metadata:r}=i;let a=globalThis.litPropertyMetadata.get(r);if(void 0===a&&globalThis.litPropertyMetadata.set(r,a=new Map),"setter"===s&&((t=Object.create(t)).wrapped=!0),a.set(i.name,t),"accessor"===s){const{name:s}=i;return{set(i){const r=e.get.call(this);e.set.call(this,i),this.requestUpdate(s,r,t)},init(e){return void 0!==e&&this.C(s,void 0,t,e),e}}}if("setter"===s){const{name:s}=i;return function(i){const r=this[s];e.call(this,i),this.requestUpdate(s,r,t)}}throw Error("Unsupported decorator location: "+s)};function ht(t){return(e,i)=>"object"==typeof i?lt(t,e,i):((t,e,i)=>{const s=e.hasOwnProperty(i);return e.constructor.createProperty(i,t),s?Object.getOwnPropertyDescriptor(e,i):void 0})(t,e,i)}function pt(t){return ht({...t,state:!0,attribute:!1})}const ut=o`
+function e(e,t,i,r){var s,a=arguments.length,o=a<3?t:null===r?r=Object.getOwnPropertyDescriptor(t,i):r;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)o=Reflect.decorate(e,t,i,r);else for(var n=e.length-1;n>=0;n--)(s=e[n])&&(o=(a<3?s(o):a>3?s(t,i,o):s(t,i))||o);return a>3&&o&&Object.defineProperty(t,i,o),o}"function"==typeof SuppressedError&&SuppressedError;const t=globalThis,i=t.ShadowRoot&&(void 0===t.ShadyCSS||t.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,r=Symbol(),s=new WeakMap;let a=class{constructor(e,t,i){if(this._$cssResult$=!0,i!==r)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=e,this.t=t}get styleSheet(){let e=this.o;const t=this.t;if(i&&void 0===e){const i=void 0!==t&&1===t.length;i&&(e=s.get(t)),void 0===e&&((this.o=e=new CSSStyleSheet).replaceSync(this.cssText),i&&s.set(t,e))}return e}toString(){return this.cssText}};const o=(e,...t)=>{const i=1===e.length?e[0]:t.reduce((t,i,r)=>t+(e=>{if(!0===e._$cssResult$)return e.cssText;if("number"==typeof e)return e;throw Error("Value passed to 'css' function must be a 'css' function result: "+e+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(i)+e[r+1],e[0]);return new a(i,e,r)},n=i?e=>e:e=>e instanceof CSSStyleSheet?(e=>{let t="";for(const i of e.cssRules)t+=i.cssText;return(e=>new a("string"==typeof e?e:e+"",void 0,r))(t)})(e):e,{is:c,defineProperty:d,getOwnPropertyDescriptor:l,getOwnPropertyNames:h,getOwnPropertySymbols:p,getPrototypeOf:u}=Object,m=globalThis,g=m.trustedTypes,_=g?g.emptyScript:"",f=m.reactiveElementPolyfillSupport,v=(e,t)=>e,y={toAttribute(e,t){switch(t){case Boolean:e=e?_:null;break;case Object:case Array:e=null==e?e:JSON.stringify(e)}return e},fromAttribute(e,t){let i=e;switch(t){case Boolean:i=null!==e;break;case Number:i=null===e?null:Number(e);break;case Object:case Array:try{i=JSON.parse(e)}catch(e){i=null}}return i}},b=(e,t)=>!c(e,t),$={attribute:!0,type:String,converter:y,reflect:!1,useDefault:!1,hasChanged:b};Symbol.metadata??=Symbol("metadata"),m.litPropertyMetadata??=new WeakMap;let x=class extends HTMLElement{static addInitializer(e){this._$Ei(),(this.l??=[]).push(e)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(e,t=$){if(t.state&&(t.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(e)&&((t=Object.create(t)).wrapped=!0),this.elementProperties.set(e,t),!t.noAccessor){const i=Symbol(),r=this.getPropertyDescriptor(e,i,t);void 0!==r&&d(this.prototype,e,r)}}static getPropertyDescriptor(e,t,i){const{get:r,set:s}=l(this.prototype,e)??{get(){return this[t]},set(e){this[t]=e}};return{get:r,set(t){const a=r?.call(this);s?.call(this,t),this.requestUpdate(e,a,i)},configurable:!0,enumerable:!0}}static getPropertyOptions(e){return this.elementProperties.get(e)??$}static _$Ei(){if(this.hasOwnProperty(v("elementProperties")))return;const e=u(this);e.finalize(),void 0!==e.l&&(this.l=[...e.l]),this.elementProperties=new Map(e.elementProperties)}static finalize(){if(this.hasOwnProperty(v("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(v("properties"))){const e=this.properties,t=[...h(e),...p(e)];for(const i of t)this.createProperty(i,e[i])}const e=this[Symbol.metadata];if(null!==e){const t=litPropertyMetadata.get(e);if(void 0!==t)for(const[e,i]of t)this.elementProperties.set(e,i)}this._$Eh=new Map;for(const[e,t]of this.elementProperties){const i=this._$Eu(e,t);void 0!==i&&this._$Eh.set(i,e)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(e){const t=[];if(Array.isArray(e)){const i=new Set(e.flat(1/0).reverse());for(const e of i)t.unshift(n(e))}else void 0!==e&&t.push(n(e));return t}static _$Eu(e,t){const i=t.attribute;return!1===i?void 0:"string"==typeof i?i:"string"==typeof e?e.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(e=>this.enableUpdating=e),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(e=>e(this))}addController(e){(this._$EO??=new Set).add(e),void 0!==this.renderRoot&&this.isConnected&&e.hostConnected?.()}removeController(e){this._$EO?.delete(e)}_$E_(){const e=new Map,t=this.constructor.elementProperties;for(const i of t.keys())this.hasOwnProperty(i)&&(e.set(i,this[i]),delete this[i]);e.size>0&&(this._$Ep=e)}createRenderRoot(){const e=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return((e,r)=>{if(i)e.adoptedStyleSheets=r.map(e=>e instanceof CSSStyleSheet?e:e.styleSheet);else for(const i of r){const r=document.createElement("style"),s=t.litNonce;void 0!==s&&r.setAttribute("nonce",s),r.textContent=i.cssText,e.appendChild(r)}})(e,this.constructor.elementStyles),e}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(e=>e.hostConnected?.())}enableUpdating(e){}disconnectedCallback(){this._$EO?.forEach(e=>e.hostDisconnected?.())}attributeChangedCallback(e,t,i){this._$AK(e,i)}_$ET(e,t){const i=this.constructor.elementProperties.get(e),r=this.constructor._$Eu(e,i);if(void 0!==r&&!0===i.reflect){const s=(void 0!==i.converter?.toAttribute?i.converter:y).toAttribute(t,i.type);this._$Em=e,null==s?this.removeAttribute(r):this.setAttribute(r,s),this._$Em=null}}_$AK(e,t){const i=this.constructor,r=i._$Eh.get(e);if(void 0!==r&&this._$Em!==r){const e=i.getPropertyOptions(r),s="function"==typeof e.converter?{fromAttribute:e.converter}:void 0!==e.converter?.fromAttribute?e.converter:y;this._$Em=r;const a=s.fromAttribute(t,e.type);this[r]=a??this._$Ej?.get(r)??a,this._$Em=null}}requestUpdate(e,t,i){if(void 0!==e){const r=this.constructor,s=this[e];if(i??=r.getPropertyOptions(e),!((i.hasChanged??b)(s,t)||i.useDefault&&i.reflect&&s===this._$Ej?.get(e)&&!this.hasAttribute(r._$Eu(e,i))))return;this.C(e,t,i)}!1===this.isUpdatePending&&(this._$ES=this._$EP())}C(e,t,{useDefault:i,reflect:r,wrapped:s},a){i&&!(this._$Ej??=new Map).has(e)&&(this._$Ej.set(e,a??t??this[e]),!0!==s||void 0!==a)||(this._$AL.has(e)||(this.hasUpdated||i||(t=void 0),this._$AL.set(e,t)),!0===r&&this._$Em!==e&&(this._$Eq??=new Set).add(e))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(e){Promise.reject(e)}const e=this.scheduleUpdate();return null!=e&&await e,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[e,t]of this._$Ep)this[e]=t;this._$Ep=void 0}const e=this.constructor.elementProperties;if(e.size>0)for(const[t,i]of e){const{wrapped:e}=i,r=this[t];!0!==e||this._$AL.has(t)||void 0===r||this.C(t,void 0,i,r)}}let e=!1;const t=this._$AL;try{e=this.shouldUpdate(t),e?(this.willUpdate(t),this._$EO?.forEach(e=>e.hostUpdate?.()),this.update(t)):this._$EM()}catch(t){throw e=!1,this._$EM(),t}e&&this._$AE(t)}willUpdate(e){}_$AE(e){this._$EO?.forEach(e=>e.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(e)),this.updated(e)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(e){return!0}update(e){this._$Eq&&=this._$Eq.forEach(e=>this._$ET(e,this[e])),this._$EM()}updated(e){}firstUpdated(e){}};x.elementStyles=[],x.shadowRootOptions={mode:"open"},x[v("elementProperties")]=new Map,x[v("finalized")]=new Map,f?.({ReactiveElement:x}),(m.reactiveElementVersions??=[]).push("2.1.1");const k=globalThis,w=k.trustedTypes,A=w?w.createPolicy("lit-html",{createHTML:e=>e}):void 0,S="$lit$",E=`lit$${Math.random().toFixed(9).slice(2)}$`,C="?"+E,D=`<${C}>`,O=document,P=()=>O.createComment(""),T=e=>null===e||"object"!=typeof e&&"function"!=typeof e,N=Array.isArray,U="[ \t\n\f\r]",z=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,M=/-->/g,R=/>/g,F=RegExp(`>|${U}(?:([^\\s"'>=/]+)(${U}*=${U}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),H=/'/g,L=/"/g,j=/^(?:script|style|textarea|title)$/i,I=(e=>(t,...i)=>({_$litType$:e,strings:t,values:i}))(1),q=Symbol.for("lit-noChange"),B=Symbol.for("lit-nothing"),V=new WeakMap,W=O.createTreeWalker(O,129);function Y(e,t){if(!N(e)||!e.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==A?A.createHTML(t):t}const Z=(e,t)=>{const i=e.length-1,r=[];let s,a=2===t?"<svg>":3===t?"<math>":"",o=z;for(let t=0;t<i;t++){const i=e[t];let n,c,d=-1,l=0;for(;l<i.length&&(o.lastIndex=l,c=o.exec(i),null!==c);)l=o.lastIndex,o===z?"!--"===c[1]?o=M:void 0!==c[1]?o=R:void 0!==c[2]?(j.test(c[2])&&(s=RegExp("</"+c[2],"g")),o=F):void 0!==c[3]&&(o=F):o===F?">"===c[0]?(o=s??z,d=-1):void 0===c[1]?d=-2:(d=o.lastIndex-c[2].length,n=c[1],o=void 0===c[3]?F:'"'===c[3]?L:H):o===L||o===H?o=F:o===M||o===R?o=z:(o=F,s=void 0);const h=o===F&&e[t+1].startsWith("/>")?" ":"";a+=o===z?i+D:d>=0?(r.push(n),i.slice(0,d)+S+i.slice(d)+E+h):i+E+(-2===d?t:h)}return[Y(e,a+(e[i]||"<?>")+(2===t?"</svg>":3===t?"</math>":"")),r]};class K{constructor({strings:e,_$litType$:t},i){let r;this.parts=[];let s=0,a=0;const o=e.length-1,n=this.parts,[c,d]=Z(e,t);if(this.el=K.createElement(c,i),W.currentNode=this.el.content,2===t||3===t){const e=this.el.content.firstChild;e.replaceWith(...e.childNodes)}for(;null!==(r=W.nextNode())&&n.length<o;){if(1===r.nodeType){if(r.hasAttributes())for(const e of r.getAttributeNames())if(e.endsWith(S)){const t=d[a++],i=r.getAttribute(e).split(E),o=/([.?@])?(.*)/.exec(t);n.push({type:1,index:s,name:o[2],strings:i,ctor:"."===o[1]?ee:"?"===o[1]?te:"@"===o[1]?ie:X}),r.removeAttribute(e)}else e.startsWith(E)&&(n.push({type:6,index:s}),r.removeAttribute(e));if(j.test(r.tagName)){const e=r.textContent.split(E),t=e.length-1;if(t>0){r.textContent=w?w.emptyScript:"";for(let i=0;i<t;i++)r.append(e[i],P()),W.nextNode(),n.push({type:2,index:++s});r.append(e[t],P())}}}else if(8===r.nodeType)if(r.data===C)n.push({type:2,index:s});else{let e=-1;for(;-1!==(e=r.data.indexOf(E,e+1));)n.push({type:7,index:s}),e+=E.length-1}s++}}static createElement(e,t){const i=O.createElement("template");return i.innerHTML=e,i}}function G(e,t,i=e,r){if(t===q)return t;let s=void 0!==r?i._$Co?.[r]:i._$Cl;const a=T(t)?void 0:t._$litDirective$;return s?.constructor!==a&&(s?._$AO?.(!1),void 0===a?s=void 0:(s=new a(e),s._$AT(e,i,r)),void 0!==r?(i._$Co??=[])[r]=s:i._$Cl=s),void 0!==s&&(t=G(e,s._$AS(e,t.values),s,r)),t}class J{constructor(e,t){this._$AV=[],this._$AN=void 0,this._$AD=e,this._$AM=t}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(e){const{el:{content:t},parts:i}=this._$AD,r=(e?.creationScope??O).importNode(t,!0);W.currentNode=r;let s=W.nextNode(),a=0,o=0,n=i[0];for(;void 0!==n;){if(a===n.index){let t;2===n.type?t=new Q(s,s.nextSibling,this,e):1===n.type?t=new n.ctor(s,n.name,n.strings,this,e):6===n.type&&(t=new re(s,this,e)),this._$AV.push(t),n=i[++o]}a!==n?.index&&(s=W.nextNode(),a++)}return W.currentNode=O,r}p(e){let t=0;for(const i of this._$AV)void 0!==i&&(void 0!==i.strings?(i._$AI(e,i,t),t+=i.strings.length-2):i._$AI(e[t])),t++}}class Q{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(e,t,i,r){this.type=2,this._$AH=B,this._$AN=void 0,this._$AA=e,this._$AB=t,this._$AM=i,this.options=r,this._$Cv=r?.isConnected??!0}get parentNode(){let e=this._$AA.parentNode;const t=this._$AM;return void 0!==t&&11===e?.nodeType&&(e=t.parentNode),e}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(e,t=this){e=G(this,e,t),T(e)?e===B||null==e||""===e?(this._$AH!==B&&this._$AR(),this._$AH=B):e!==this._$AH&&e!==q&&this._(e):void 0!==e._$litType$?this.$(e):void 0!==e.nodeType?this.T(e):(e=>N(e)||"function"==typeof e?.[Symbol.iterator])(e)?this.k(e):this._(e)}O(e){return this._$AA.parentNode.insertBefore(e,this._$AB)}T(e){this._$AH!==e&&(this._$AR(),this._$AH=this.O(e))}_(e){this._$AH!==B&&T(this._$AH)?this._$AA.nextSibling.data=e:this.T(O.createTextNode(e)),this._$AH=e}$(e){const{values:t,_$litType$:i}=e,r="number"==typeof i?this._$AC(e):(void 0===i.el&&(i.el=K.createElement(Y(i.h,i.h[0]),this.options)),i);if(this._$AH?._$AD===r)this._$AH.p(t);else{const e=new J(r,this),i=e.u(this.options);e.p(t),this.T(i),this._$AH=e}}_$AC(e){let t=V.get(e.strings);return void 0===t&&V.set(e.strings,t=new K(e)),t}k(e){N(this._$AH)||(this._$AH=[],this._$AR());const t=this._$AH;let i,r=0;for(const s of e)r===t.length?t.push(i=new Q(this.O(P()),this.O(P()),this,this.options)):i=t[r],i._$AI(s),r++;r<t.length&&(this._$AR(i&&i._$AB.nextSibling,r),t.length=r)}_$AR(e=this._$AA.nextSibling,t){for(this._$AP?.(!1,!0,t);e!==this._$AB;){const t=e.nextSibling;e.remove(),e=t}}setConnected(e){void 0===this._$AM&&(this._$Cv=e,this._$AP?.(e))}}class X{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(e,t,i,r,s){this.type=1,this._$AH=B,this._$AN=void 0,this.element=e,this.name=t,this._$AM=r,this.options=s,i.length>2||""!==i[0]||""!==i[1]?(this._$AH=Array(i.length-1).fill(new String),this.strings=i):this._$AH=B}_$AI(e,t=this,i,r){const s=this.strings;let a=!1;if(void 0===s)e=G(this,e,t,0),a=!T(e)||e!==this._$AH&&e!==q,a&&(this._$AH=e);else{const r=e;let o,n;for(e=s[0],o=0;o<s.length-1;o++)n=G(this,r[i+o],t,o),n===q&&(n=this._$AH[o]),a||=!T(n)||n!==this._$AH[o],n===B?e=B:e!==B&&(e+=(n??"")+s[o+1]),this._$AH[o]=n}a&&!r&&this.j(e)}j(e){e===B?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,e??"")}}class ee extends X{constructor(){super(...arguments),this.type=3}j(e){this.element[this.name]=e===B?void 0:e}}class te extends X{constructor(){super(...arguments),this.type=4}j(e){this.element.toggleAttribute(this.name,!!e&&e!==B)}}class ie extends X{constructor(e,t,i,r,s){super(e,t,i,r,s),this.type=5}_$AI(e,t=this){if((e=G(this,e,t,0)??B)===q)return;const i=this._$AH,r=e===B&&i!==B||e.capture!==i.capture||e.once!==i.once||e.passive!==i.passive,s=e!==B&&(i===B||r);r&&this.element.removeEventListener(this.name,this,i),s&&this.element.addEventListener(this.name,this,e),this._$AH=e}handleEvent(e){"function"==typeof this._$AH?this._$AH.call(this.options?.host??this.element,e):this._$AH.handleEvent(e)}}class re{constructor(e,t,i){this.element=e,this.type=6,this._$AN=void 0,this._$AM=t,this.options=i}get _$AU(){return this._$AM._$AU}_$AI(e){G(this,e)}}const se=k.litHtmlPolyfillSupport;se?.(K,Q),(k.litHtmlVersions??=[]).push("3.3.1");const ae=globalThis;class oe extends x{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){const e=super.createRenderRoot();return this.renderOptions.renderBefore??=e.firstChild,e}update(e){const t=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(e),this._$Do=((e,t,i)=>{const r=i?.renderBefore??t;let s=r._$litPart$;if(void 0===s){const e=i?.renderBefore??null;r._$litPart$=s=new Q(t.insertBefore(P(),e),e,void 0,i??{})}return s._$AI(e),s})(t,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return q}}oe._$litElement$=!0,oe.finalized=!0,ae.litElementHydrateSupport?.({LitElement:oe});const ne=ae.litElementPolyfillSupport;ne?.({LitElement:oe}),(ae.litElementVersions??=[]).push("4.2.1");const ce=e=>(t,i)=>{void 0!==i?i.addInitializer(()=>{customElements.define(e,t)}):customElements.define(e,t)},de={attribute:!0,type:String,converter:y,reflect:!1,hasChanged:b},le=(e=de,t,i)=>{const{kind:r,metadata:s}=i;let a=globalThis.litPropertyMetadata.get(s);if(void 0===a&&globalThis.litPropertyMetadata.set(s,a=new Map),"setter"===r&&((e=Object.create(e)).wrapped=!0),a.set(i.name,e),"accessor"===r){const{name:r}=i;return{set(i){const s=t.get.call(this);t.set.call(this,i),this.requestUpdate(r,s,e)},init(t){return void 0!==t&&this.C(r,void 0,e,t),t}}}if("setter"===r){const{name:r}=i;return function(i){const s=this[r];t.call(this,i),this.requestUpdate(r,s,e)}}throw Error("Unsupported decorator location: "+r)};function he(e){return(t,i)=>"object"==typeof i?le(e,t,i):((e,t,i)=>{const r=t.hasOwnProperty(i);return t.constructor.createProperty(i,e),r?Object.getOwnPropertyDescriptor(t,i):void 0})(e,t,i)}function pe(e){return he({...e,state:!0,attribute:!1})}const ue=o`
   :host {
     display: block;
   }
@@ -353,7 +353,14 @@ function t(t,e,i,s){var r,a=arguments.length,o=a<3?e:null===s?s=Object.getOwnPro
     display: flex;
     flex-direction: column;
     gap: 16px;
-    padding: 0 24px 24px;
+  }
+
+  .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
   }
 
   .dialog-fields {
@@ -482,337 +489,43 @@ function t(t,e,i,s){var r,a=arguments.length,o=a<3?e:null===s?s=Object.getOwnPro
       font-size: 14px;
     }
   }
-`;function gt(t){const e=new Date(t),i=new Date,s=i.getTime()-e.getTime(),r=Math.floor(s/1e3),a=Math.floor(r/60),o=Math.floor(a/60),n=Math.floor(o/24);return r<60?"just now":a<60?`${a} minute${1!==a?"s":""} ago`:o<24?`${o} hour${1!==o?"s":""} ago`:n<7?`${n} day${1!==n?"s":""} ago`:e.toLocaleDateString(void 0,{month:"short",day:"numeric",year:e.getFullYear()!==i.getFullYear()?"numeric":void 0})}function mt(t){const e=/^(\d{4})-(\d{2})-(\d{2})$/.exec(t.trim());return e?new Date(Number(e[1]),Number(e[2])-1,Number(e[3])):new Date(t)}function vt(t){const e=mt(t);if(!Number.isFinite(e.getTime()))return t;const i=new Date;return e.toLocaleDateString(void 0,{month:"short",day:"numeric",year:e.getFullYear()!==i.getFullYear()?"numeric":void 0})}function ft(t){const e=t=>{if(function(t){return!!t.delivered_date||"delivered"===(t.delivery_status??"").toLowerCase()}(t))return[2,0];const e=function(t){if(!t.estimated_delivery)return;const e=mt(t.estimated_delivery);return Number.isFinite(e.getTime())?new Date(e.getFullYear(),e.getMonth(),e.getDate()).getTime():void 0}(t);return void 0===e?[1,0]:[0,e]};return[...t].sort((t,i)=>{const[s,r]=e(t),[a,o]=e(i);return s!==a?s-a:r-o})}function _t(t,e="first_seen",i="desc"){if("estimated_delivery"===e)return ft(_t(t,"first_seen",i));const s=(...t)=>{for(const e of t){if(!e)continue;const t=new Date(e).getTime();if(Number.isFinite(t))return t}return 0},r=t=>(t??"").toLowerCase(),a=[...t].sort((t,a)=>{let o,n;switch(e){case"first_seen":default:o=s(t.first_seen,t.last_updated),n=s(a.first_seen,a.last_updated);break;case"last_updated":o=s(t.last_updated,t.first_seen),n=s(a.last_updated,a.first_seen);break;case"carrier":o=r(t.carrier),n=r(a.carrier);break;case"tracking_number":o=r(t.tracking_number),n=r(a.tracking_number)}return o<n?"asc"===i?-1:1:o>n?"asc"===i?1:-1:0});return a}function yt(t){const e=t.toLowerCase(),i={ups:"mdi:package-variant",usps:"mdi:email",fedex:"mdi:truck-fast",dhl:"mdi:airplane",amazon:"mdi:amazon","ui.com":"mdi:package-variant-closed"};for(const[t,s]of Object.entries(i))if(e.includes(t))return s;return"mdi:package"}let bt=class extends ot{setConfig(t){const e={...t},i=e.sort_by;i&&"last_updated"!==i||(e.sort_by="first_seen"),this.config=e}render(){if(!this.hass||!this.config)return I``;const t=this._getTrackingNumberEntities();return I`
-      <div class="card-config">
-        <!-- Entity Selection -->
-        <div class="section">
-          <div class="section-title">Entity</div>
-          <div class="option">
-            <div class="option-label">Entity</div>
-            <div class="option-description">
-              Select a sensor entity that contains tracking number data
-            </div>
-            <ha-combo-box
-              .hass=${this.hass}
-              .label=${"Entity"}
-              .value=${this.config.entity||""}
-              .items=${t.map(t=>({value:t.entity_id,label:`${t.friendly_name} (${t.entity_id})`}))}
-              @value-changed=${t=>{const e=t.detail.value;e&&this._comboBoxValueChanged(e,"entity")}}
-            ></ha-combo-box>
-            ${0===t.length?I`
-                  <div class="no-entities">
-                    No sensor entities ending with "_tracking_numbers" found.
-                    Please ensure you have a tracking number integration configured.
-                  </div>
-                `:""}
-          </div>
-
-          <div class="option">
-            <div class="option-label">Title (Optional)</div>
-            <div class="option-description">
-              Custom title for the card. Leave empty to use entity friendly name
-            </div>
-            <ha-textfield
-              .label=${"Title"}
-              .value=${this.config.title||""}
-              placeholder="Tracking Numbers"
-              @input=${t=>this._valueChanged(t,"title")}
-            ></ha-textfield>
-          </div>
-        </div>
-
-        <!-- Display Options -->
-        <div class="section">
-          <div class="section-title">Display Options</div>
-
-          <div class="switch-row">
-            <div class="switch-label">
-              <div class="switch-title">Show Summary</div>
-              <div class="switch-description">
-                Display summary statistics by carrier
-              </div>
-            </div>
-            <ha-switch
-              .checked=${!1!==this.config.show_summary}
-              @change=${t=>this._switchChanged(t,"show_summary")}
-            ></ha-switch>
-          </div>
-
-          <div class="switch-row">
-            <div class="switch-label">
-              <div class="switch-title">Show Carrier</div>
-              <div class="switch-description">
-                Display carrier information for each package
-              </div>
-            </div>
-            <ha-switch
-              .checked=${!1!==this.config.show_carrier}
-              @change=${t=>this._switchChanged(t,"show_carrier")}
-            ></ha-switch>
-          </div>
-
-          <div class="switch-row">
-            <div class="switch-label">
-              <div class="switch-title">Show Order</div>
-              <div class="switch-description">
-                Display the retailer order number and link when available
-              </div>
-            </div>
-            <ha-switch
-              .checked=${!1!==this.config.show_order}
-              @change=${t=>this._switchChanged(t,"show_order")}
-            ></ha-switch>
-          </div>
-
-          <div class="switch-row">
-            <div class="switch-label">
-              <div class="switch-title">Show Status</div>
-              <div class="switch-description">
-                Display the delivery status chip
-              </div>
-            </div>
-            <ha-switch
-              .checked=${!1!==this.config.show_status}
-              @change=${t=>this._switchChanged(t,"show_status")}
-            ></ha-switch>
-          </div>
-
-          <div class="switch-row">
-            <div class="switch-label">
-              <div class="switch-title">Show Estimated Delivery</div>
-              <div class="switch-description">
-                Display the estimated delivery date
-              </div>
-            </div>
-            <ha-switch
-              .checked=${!1!==this.config.show_estimated_delivery}
-              @change=${t=>this._switchChanged(t,"show_estimated_delivery")}
-            ></ha-switch>
-          </div>
-
-          <div class="switch-row">
-            <div class="switch-label">
-              <div class="switch-title">Show Origin</div>
-              <div class="switch-description">
-                Display retailer or sender information when available
-              </div>
-            </div>
-            <ha-switch
-              .checked=${!1!==this.config.show_origin}
-              @change=${t=>this._switchChanged(t,"show_origin")}
-            ></ha-switch>
-          </div>
-
-          <div class="switch-row">
-            <div class="switch-label">
-              <div class="switch-title">Show Delivery Source</div>
-              <div class="switch-description">
-                Tag estimated delivery dates as coming from an email or the carrier
-              </div>
-            </div>
-            <ha-switch
-              .checked=${!1!==this.config.show_delivery_source}
-              @change=${t=>this._switchChanged(t,"show_delivery_source")}
-            ></ha-switch>
-          </div>
-
-          <div class="switch-row">
-            <div class="switch-label">
-              <div class="switch-title">Show Delivered Date</div>
-              <div class="switch-description">
-                Display the date a package was delivered
-              </div>
-            </div>
-            <ha-switch
-              .checked=${!1!==this.config.show_delivered}
-              @change=${t=>this._switchChanged(t,"show_delivered")}
-            ></ha-switch>
-          </div>
-
-          <div class="switch-row">
-            <div class="switch-label">
-              <div class="switch-title">Show Last Updated</div>
-              <div class="switch-description">
-                Display when the live carrier status was last updated
-              </div>
-            </div>
-            <ha-switch
-              .checked=${!1!==this.config.show_dates}
-              @change=${t=>this._switchChanged(t,"show_dates")}
-            ></ha-switch>
-          </div>
-
-          <div class="switch-row">
-            <div class="switch-label">
-              <div class="switch-title">Show Email Date</div>
-              <div class="switch-description">
-                Display the date of the first email about the package
-              </div>
-            </div>
-            <ha-switch
-              .checked=${!1!==this.config.show_email_date}
-              @change=${t=>this._switchChanged(t,"show_email_date")}
-            ></ha-switch>
-          </div>
-        </div>
-
-        <!-- Sorting Options -->
-        <div class="section">
-          <div class="section-title">Sorting</div>
-
-          <div class="option">
-            <div class="option-label">Sort By</div>
-            <div class="option-description">
-              Choose how to sort the packages
-            </div>
-            <ha-select
-              .label=${"Sort By"}
-              .value=${this.config.sort_by||"first_seen"}
-              @selected=${t=>{this._selectChanged(t,"sort_by")}}
-              @closed=${t=>t.stopPropagation()}
-            >
-              <mwc-list-item value="first_seen">First Seen</mwc-list-item>
-              <mwc-list-item value="carrier">Carrier</mwc-list-item>
-              <mwc-list-item value="tracking_number">Tracking Number</mwc-list-item>
-              <mwc-list-item value="estimated_delivery">Estimated Delivery</mwc-list-item>
-            </ha-select>
-          </div>
-
-          <div class="option">
-            <div class="option-label">Sort Direction</div>
-            <div class="option-description">
-              Sort in ascending or descending order
-            </div>
-            <ha-select
-              .label=${"Sort Direction"}
-              .value=${this.config.sort_direction||"desc"}
-              @selected=${t=>{this._selectChanged(t,"sort_direction")}}
-              @closed=${t=>t.stopPropagation()}
-            >
-              <mwc-list-item value="desc">Newest First</mwc-list-item>
-              <mwc-list-item value="asc">Oldest First</mwc-list-item>
-            </ha-select>
-          </div>
-        </div>
-
-        <!-- Advanced Options -->
-        <div class="section">
-          <div class="section-title">Advanced</div>
-
-          <div class="option">
-            <div class="option-label">Maximum Items</div>
-            <div class="option-description">
-              Limit the number of packages displayed. Leave empty to show all
-            </div>
-            <ha-textfield
-              .label=${"Maximum Items"}
-              .value=${this.config.max_items||""}
-              placeholder="Unlimited"
-              type="number"
-              min="1"
-              @input=${t=>this._valueChanged(t,"max_items")}
-            ></ha-textfield>
-          </div>
-        </div>
-      </div>
-    `}_getTrackingNumberEntities(){return this.hass?Object.keys(this.hass.states).filter(t=>t.startsWith("sensor.")&&t.endsWith("_tracking_numbers")).map(t=>({entity_id:t,friendly_name:this.hass.states[t].attributes.friendly_name||t})).sort((t,e)=>t.friendly_name.localeCompare(e.friendly_name)):[]}_comboBoxValueChanged(t,e){if(!this.config||!this.hass)return;if(this.config[e]===t)return;const i={...this.config,[e]:t};this.config=i;const s=new CustomEvent("config-changed",{detail:{config:i},bubbles:!0,composed:!0});this.dispatchEvent(s)}_selectChanged(t,e){if(!this.config||!this.hass)return;const i=t.target,s=t.detail?.value;let r=s??i?.value;if("last_updated"===r&&(r="first_seen"),void 0===r)return;if(this.config[e]===r)return;const a={...this.config,[e]:r};this.config=a;const o=new CustomEvent("config-changed",{detail:{config:a},bubbles:!0,composed:!0});this.dispatchEvent(o)}_valueChanged(t,e){if(!this.config||!this.hass)return;const i=t.target;let s;if(s=""===i.value||void 0===i.value?void 0:"max_items"===e?i.value?parseInt(i.value,10):void 0:i.value,this.config[e]===s)return;const r={...this.config};void 0===s||""===s?delete r[e]:r[e]=s,this.config=r;const a=new CustomEvent("config-changed",{detail:{config:r},bubbles:!0,composed:!0});this.dispatchEvent(a)}_switchChanged(t,e){if(!this.config||!this.hass)return;const i=t.target.checked;if(this.config[e]===i)return;const s={...this.config,[e]:i};this.config=s;const r=new CustomEvent("config-changed",{detail:{config:s},bubbles:!0,composed:!0});this.dispatchEvent(r)}};bt.styles=o`
-    .card-config {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .option {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .option-label {
-      font-weight: 500;
-      color: var(--primary-text-color);
-      font-size: 14px;
-    }
-
-    .option-description {
-      font-size: 12px;
-      color: var(--secondary-text-color);
-      margin-top: -4px;
-    }
-
-    ha-entity-picker,
-    ha-textfield,
-    ha-select,
-    ha-combo-box {
-      width: 100%;
-    }
-
+`;function me(e){const t=new Date(e),i=new Date,r=i.getTime()-t.getTime(),s=Math.floor(r/1e3),a=Math.floor(s/60),o=Math.floor(a/60),n=Math.floor(o/24);return s<60?"just now":a<60?`${a} minute${1!==a?"s":""} ago`:o<24?`${o} hour${1!==o?"s":""} ago`:n<7?`${n} day${1!==n?"s":""} ago`:t.toLocaleDateString(void 0,{month:"short",day:"numeric",year:t.getFullYear()!==i.getFullYear()?"numeric":void 0})}function ge(e){const t=/^(\d{4})-(\d{2})-(\d{2})$/.exec(e.trim());return t?new Date(Number(t[1]),Number(t[2])-1,Number(t[3])):new Date(e)}function _e(e){const t=ge(e);if(!Number.isFinite(t.getTime()))return e;const i=new Date;return t.toLocaleDateString(void 0,{month:"short",day:"numeric",year:t.getFullYear()!==i.getFullYear()?"numeric":void 0})}function fe(e){const t=e=>{if(function(e){return!!e.delivered_date||"delivered"===(e.delivery_status??"").toLowerCase()}(e))return[2,0];const t=function(e){if(!e.estimated_delivery)return;const t=ge(e.estimated_delivery);return Number.isFinite(t.getTime())?new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime():void 0}(e);return void 0===t?[1,0]:[0,t]};return[...e].sort((e,i)=>{const[r,s]=t(e),[a,o]=t(i);return r!==a?r-a:s-o})}function ve(e,t="first_seen",i="desc"){if("estimated_delivery"===t)return fe(ve(e,"first_seen",i));const r=(...e)=>{for(const t of e){if(!t)continue;const e=new Date(t).getTime();if(Number.isFinite(e))return e}return 0},s=e=>(e??"").toLowerCase(),a=[...e].sort((e,a)=>{let o,n;switch(t){case"first_seen":default:o=r(e.first_seen,e.last_updated),n=r(a.first_seen,a.last_updated);break;case"last_updated":o=r(e.last_updated,e.first_seen),n=r(a.last_updated,a.first_seen);break;case"carrier":o=s(e.carrier),n=s(a.carrier);break;case"tracking_number":o=s(e.tracking_number),n=s(a.tracking_number)}return o<n?"asc"===i?-1:1:o>n?"asc"===i?1:-1:0});return a}function ye(e){const t=e.toLowerCase(),i={ups:"mdi:package-variant",usps:"mdi:email",fedex:"mdi:truck-fast",dhl:"mdi:airplane",amazon:"mdi:amazon","ui.com":"mdi:package-variant-closed"};for(const[e,r]of Object.entries(i))if(t.includes(e))return r;return"mdi:package"}const be="_tracking_numbers",$e={entity:"Entity",title:"Title (Optional)",show_summary:"Show Summary",show_carrier:"Show Carrier",show_order:"Show Order",show_status:"Show Status",show_estimated_delivery:"Show Estimated Delivery",show_origin:"Show Origin",show_delivery_source:"Show Delivery Source",show_delivered:"Show Delivered Date",show_dates:"Show Last Updated",show_email_date:"Show Email Date",sort_by:"Sort By",sort_direction:"Sort Direction",max_items:"Maximum Items"},xe={entity:"Select a sensor entity that contains tracking number data",title:"Custom title for the card. Leave empty to use entity friendly name",show_summary:"Display summary statistics by carrier",show_carrier:"Display carrier information for each package",show_order:"Display the retailer order number and link when available",show_status:"Display the delivery status chip",show_estimated_delivery:"Display the estimated delivery date",show_origin:"Display retailer or sender information when available",show_delivery_source:"Tag estimated delivery dates as coming from an email or the carrier",show_delivered:"Display the date a package was delivered",show_dates:"Display when the live carrier status was last updated",show_email_date:"Display the date of the first email about the package",sort_by:"Choose how to sort the packages",sort_direction:"Sort in ascending or descending order",max_items:"Limit the number of packages displayed. Leave empty to show all"},ke=["show_summary","show_carrier","show_order","show_status","show_estimated_delivery","show_origin","show_delivery_source","show_delivered","show_dates","show_email_date"];let we=class extends oe{constructor(){super(...arguments),this._computeLabel=e=>$e[e.name]??e.name,this._computeHelper=e=>xe[e.name]??""}static{this.styles=o`
     .no-entities {
       padding: 8px 12px;
+      margin-bottom: 16px;
       background: var(--warning-color, #ffa726);
       color: var(--text-primary-color);
       border-radius: 4px;
       font-size: 13px;
-      margin-top: 8px;
     }
-
-    .switch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 0;
-    }
-
-    .switch-label {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .switch-title {
-      font-weight: 500;
-      color: var(--primary-text-color);
-      font-size: 14px;
-    }
-
-    .switch-description {
-      font-size: 12px;
-      color: var(--secondary-text-color);
-    }
-
-    ha-switch {
-      margin-left: 16px;
-    }
-
-    .section {
-      border: 1px solid var(--divider-color);
-      border-radius: 8px;
-      padding: 16px;
-      background: var(--card-background-color);
-    }
-
-    .section-title {
-      font-weight: 600;
-      color: var(--primary-text-color);
-      font-size: 16px;
-      margin-bottom: 12px;
-    }
-  `,t([ht({attribute:!1})],bt.prototype,"hass",void 0),t([ht({attribute:!1})],bt.prototype,"config",void 0),bt=t([ct("tracking-number-card-editor")],bt);console.info("%c TRACKING-NUMBER-CARD %c v4.5.0 ","color: white; background: #039be5; font-weight: bold; padding: 2px 4px; border-radius: 3px 0 0 3px;","color: #039be5; background: white; font-weight: bold; padding: 2px 4px; border-radius: 0 3px 3px 0;");let wt=class extends ot{constructor(){super(...arguments),this.showAddDialog=!1,this.isSubmitting=!1,this.addForm={tracking_number:"",link:"",carrier:"",origin:"",status:""},this.removingTracking={}}setConfig(t){if(!t.entity)throw new Error("You need to define an entity");const e={...t},i=e.sort_by;i&&"last_updated"!==i||(e.sort_by="first_seen"),this.config={show_summary:!0,show_carrier:!0,show_origin:!0,show_delivery_source:!0,show_order:!0,show_status:!0,show_estimated_delivery:!0,show_delivered:!0,show_dates:!0,show_email_date:!0,sort_by:"first_seen",sort_direction:"desc",...e}}getCardSize(){return 3}static getConfigElement(){return document.createElement("tracking-number-card-editor")}static getStubConfig(){return{type:"custom:tracking-number-card",entity:"",show_summary:!0,show_carrier:!0,show_origin:!0,show_delivery_source:!0,show_order:!0,show_status:!0,show_estimated_delivery:!0,show_delivered:!0,show_dates:!0,show_email_date:!0,sort_by:"first_seen",sort_direction:"desc"}}render(){if(!this.config||!this.hass)return I``;const t=this.hass.states[this.config.entity];if(!t)return this._renderError("Entity not found");const e=t.attributes,i=e.packages||[],s=this.config.sort_by,r=_t(i,"last_updated"===s?"first_seen":s??"first_seen",this.config.sort_direction??"desc"),a=this.config.max_items?r.slice(0,this.config.max_items):r;return I`
+  `}setConfig(e){const t={...e},i=t.sort_by;i&&"last_updated"!==i||(t.sort_by="first_seen"),this._config=t}render(){if(!this.hass||!this._config)return B;const e=this._getTrackingNumberEntities(),t=this._config.entity&&!e.includes(this._config.entity)?[...e,this._config.entity]:e;return I`
+      ${0===e.length?I`<div class="no-entities">
+              No sensor entities ending with "${be}" found. Please ensure you have a
+              tracking number integration configured.
+            </div>`:B}
+      <ha-form
+        .hass=${this.hass}
+        .data=${this._formData(this._config)}
+        .schema=${function(e){return[{name:"entity_section",type:"expandable",title:"Entity",flatten:!0,expanded:!0,schema:[{name:"entity",selector:{entity:{include_entities:e}}},{name:"title",selector:{text:{placeholder:"Tracking Numbers"}}}]},{name:"display_section",type:"expandable",title:"Display Options",flatten:!0,expanded:!0,schema:ke.map(e=>({name:e,default:!0,selector:{boolean:{}}}))},{name:"sorting_section",type:"expandable",title:"Sorting",flatten:!0,expanded:!0,schema:[{name:"sort_by",selector:{select:{mode:"dropdown",options:[{value:"first_seen",label:"First Seen"},{value:"carrier",label:"Carrier"},{value:"tracking_number",label:"Tracking Number"},{value:"estimated_delivery",label:"Estimated Delivery"}]}}},{name:"sort_direction",selector:{select:{mode:"dropdown",options:[{value:"desc",label:"Newest First"},{value:"asc",label:"Oldest First"}]}}}]},{name:"advanced_section",type:"expandable",title:"Advanced",flatten:!0,expanded:!0,schema:[{name:"max_items",selector:{number:{min:1,step:1,mode:"box"}}}]}]}(t)}
+        .computeLabel=${this._computeLabel}
+        .computeHelper=${this._computeHelper}
+        @value-changed=${this._formChanged}
+      ></ha-form>
+    `}_formData(e){return{...e,sort_direction:e.sort_direction||"desc"}}_getTrackingNumberEntities(){if(!this.hass)return[];const e=this.hass.states,t=t=>e[t].attributes.friendly_name||t;return Object.keys(e).filter(e=>e.startsWith("sensor.")&&e.endsWith(be)).sort((e,i)=>t(e).localeCompare(t(i)))}_formChanged(e){if(e.stopPropagation(),!this._config||!this.hass)return;const t=e.detail.value,i=this._formData(this._config),r={...this._config};let s=!1;for(const e of Object.keys(t)){let a=t[e];if(a!==i[e]){switch(e){case"entity":if(!a)continue;break;case"sort_by":"last_updated"===a&&(a="first_seen");break;case"max_items":a=void 0===a||""===a?void 0:parseInt(String(a),10);break;case"title":""===a&&(a=void 0)}if(a!==this._config[e]){if(void 0===a||"entity"!==e&&""===a){if(!(e in r))continue;delete r[e]}else r[e]=a;s=!0}}}s&&(this._config=r,this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:r},bubbles:!0,composed:!0})))}};e([he({attribute:!1})],we.prototype,"hass",void 0),e([pe()],we.prototype,"_config",void 0),we=e([ce("tracking-number-card-editor")],we);console.info("%c TRACKING-NUMBER-CARD %c v4.5.0 ","color: white; background: #039be5; font-weight: bold; padding: 2px 4px; border-radius: 3px 0 0 3px;","color: #039be5; background: white; font-weight: bold; padding: 2px 4px; border-radius: 0 3px 3px 0;");let Ae=class extends oe{constructor(){super(...arguments),this.showAddDialog=!1,this.isSubmitting=!1,this.addForm={tracking_number:"",link:"",carrier:"",origin:"",status:""},this.removingTracking={}}static{this.styles=ue}setConfig(e){if(!e.entity)throw new Error("You need to define an entity");const t={...e},i=t.sort_by;i&&"last_updated"!==i||(t.sort_by="first_seen"),this._config={show_summary:!0,show_carrier:!0,show_origin:!0,show_delivery_source:!0,show_order:!0,show_status:!0,show_estimated_delivery:!0,show_delivered:!0,show_dates:!0,show_email_date:!0,sort_by:"first_seen",sort_direction:"desc",...t}}getCardSize(){return 3}getGridOptions(){return{columns:12,min_columns:6}}static getConfigElement(){return document.createElement("tracking-number-card-editor")}static getStubConfig(){return{type:"custom:tracking-number-card",entity:"",show_summary:!0,show_carrier:!0,show_origin:!0,show_delivery_source:!0,show_order:!0,show_status:!0,show_estimated_delivery:!0,show_delivered:!0,show_dates:!0,show_email_date:!0,sort_by:"first_seen",sort_direction:"desc"}}render(){if(!this._config||!this.hass)return I``;const e=this.hass.states[this._config.entity];if(!e)return this._renderError("Entity not found");const t=e.attributes,i=t.packages||[],r=this._config.sort_by,s=ve(i,"last_updated"===r?"first_seen":r??"first_seen",this._config.sort_direction??"desc"),a=this._config.max_items?s.slice(0,this._config.max_items):s;return I`
       <ha-card>
-        ${this._renderHeader(e)}
-        ${this.config.show_summary?this._renderSummary(e):""}
+        ${this._renderHeader(t)}
+        ${this._config.show_summary?this._renderSummary(t):""}
         <div class="card-content">
           ${a.length>0?this._renderPackageList(a):this._renderEmptyState()}
         </div>
-        ${this._renderFooter(e)}
+        ${this._renderFooter(t)}
         ${this._renderAddDialog()}
       </ha-card>
-    `}_renderHeader(t){const e=this.config?.title||t.friendly_name||"Tracking Numbers",i=t.count||0,s=t.icon||"mdi:package-variant-closed";return I`
+    `}_renderHeader(e){const t=this._config?.title||e.friendly_name||"Tracking Numbers",i=e.count||0,r=e.icon||"mdi:package-variant-closed";return I`
       <div class="card-header">
         <div class="card-header-content">
-          <ha-icon .icon=${s}></ha-icon>
-          <h2 class="card-title">${e}</h2>
+          <ha-icon .icon=${r}></ha-icon>
+          <h2 class="card-title">${t}</h2>
         </div>
           <div class="card-header-actions">
             <div class="card-count">${i}</div>
@@ -825,126 +538,126 @@ function t(t,e,i,s){var r,a=arguments.length,o=a<3?e:null===s?s=Object.getOwnPro
             </button>
           </div>
       </div>
-    `}_renderSummary(t){if(!t.summary)return I``;const e=Object.entries(t.summary.by_carrier||{});return 0===e.length?I``:I`
+    `}_renderSummary(e){if(!e.summary)return I``;const t=Object.entries(e.summary.by_carrier||{});return 0===t.length?I``:I`
       <div class="summary-stats">
-        ${e.map(([t,e])=>I`
+        ${t.map(([e,t])=>I`
             <div class="stat-item">
-              <ha-icon .icon=${yt(t)}></ha-icon>
-              <span class="stat-label">${t}:</span>
-              <span class="stat-value">${e}</span>
+              <ha-icon .icon=${ye(e)}></ha-icon>
+              <span class="stat-label">${e}:</span>
+              <span class="stat-value">${t}</span>
             </div>
           `)}
       </div>
-    `}_renderPackageList(t){return I`
+    `}_renderPackageList(e){return I`
       <div class="package-list">
-        ${t.map(t=>this._renderPackageItem(t))}
+        ${e.map(e=>this._renderPackageItem(e))}
       </div>
-    `}_renderPackageItem(t){const e="manual"===t.source||"manual_entry"===t.retailer_code,i=this.removingTracking[t.tracking_number],s=this._isOrderOnly(t);return I`
+    `}_renderPackageItem(e){const t="manual"===e.source||"manual_entry"===e.retailer_code,i=this.removingTracking[e.tracking_number],r=this._isOrderOnly(e);return I`
       <div class="package-item">
         <div class="package-header">
           <div class="package-tracking">
             <a
-              href=${t.link}
+              href=${e.link}
               target="_blank"
               rel="noopener noreferrer"
               class="tracking-link"
-              title=${s?"Open order":"Open tracking link"}
+              title=${r?"Open order":"Open tracking link"}
             >
-              ${t.tracking_number}
+              ${e.tracking_number}
               <ha-icon icon="mdi:open-in-new"></ha-icon>
             </a>
             <button
               class="copy-button"
-              @click=${()=>this._handleCopy(t.tracking_number)}
-              title=${s?"Copy order number":"Copy tracking number"}
+              @click=${()=>this._handleCopy(e.tracking_number)}
+              title=${r?"Copy order number":"Copy tracking number"}
             >
               <ha-icon icon="mdi:content-copy"></ha-icon>
             </button>
           </div>
           <div class="package-header-actions">
-            ${e?I`<span class="manual-badge">Manual</span>`:""}
+            ${t?I`<span class="manual-badge">Manual</span>`:""}
             <button
               class="remove-button"
               title="Remove tracking number"
-              @click=${()=>this._handleRemove(t)}
+              @click=${()=>this._handleRemove(e)}
               ?disabled=${i}
             >
               <ha-icon icon="mdi:trash-can-outline"></ha-icon>
             </button>
           </div>
         </div>
-        ${this._renderPackageDetails(t)}
+        ${this._renderPackageDetails(e)}
       </div>
-    `}_isOrderOnly(t){return!!t.order_number&&t.order_number===t.tracking_number}_renderPackageDetails(t){const e=[];this._isOrderOnly(t)&&!1!==this.config?.show_carrier?e.push(I`
+    `}_isOrderOnly(e){return!!e.order_number&&e.order_number===e.tracking_number}_renderPackageDetails(e){const t=[];this._isOrderOnly(e)&&!1!==this._config?.show_carrier?t.push(I`
         <div class="package-detail">
           <ha-icon icon="mdi:package"></ha-icon>
           <span class="package-detail-label">Tracking:</span>
           <span class="package-detail-value">none</span>
         </div>
-      `):!this._isOrderOnly(t)&&this.config?.show_carrier&&e.push(I`
+      `):!this._isOrderOnly(e)&&this._config?.show_carrier&&t.push(I`
         <div class="package-detail">
-          <ha-icon .icon=${yt(t.carrier)}></ha-icon>
+          <ha-icon .icon=${ye(e.carrier)}></ha-icon>
           <span class="package-detail-label">Carrier:</span>
-          <span class="package-detail-value">${t.carrier}</span>
+          <span class="package-detail-value">${e.carrier}</span>
         </div>
-      `),!1!==this.config?.show_order&&t.order_number&&t.order_number!==t.tracking_number&&e.push(I`
+      `),!1!==this._config?.show_order&&e.order_number&&e.order_number!==e.tracking_number&&t.push(I`
         <div class="package-detail">
           <ha-icon icon="mdi:receipt-text-outline"></ha-icon>
           <span class="package-detail-label">Order:</span>
           <span class="package-detail-value">
-            ${t.order_link?I`<a
-                  href=${t.order_link}
+            ${e.order_link?I`<a
+                  href=${e.order_link}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="order-link"
                   title="Open order"
-                  >${t.order_number}<ha-icon icon="mdi:open-in-new"></ha-icon
-                ></a>`:t.order_number}
+                  >${e.order_number}<ha-icon icon="mdi:open-in-new"></ha-icon
+                ></a>`:e.order_number}
           </span>
         </div>
-      `);const i=!t.delivery_status&&!!t.delivered_date;if(!1!==this.config?.show_status&&(t.status||i)){const{className:s,icon:r}=function(t){switch((t??"").toLowerCase()){case"delivered":return{className:"status-delivered",icon:"mdi:check-circle"};case"out_for_delivery":return{className:"status-out-for-delivery",icon:"mdi:truck-delivery"};case"transit":case"pickup":return{className:"status-transit",icon:"mdi:truck-fast"};case"pending":case"inforeceived":return{className:"status-pending",icon:"mdi:clock-outline"};case"exception":case"undelivered":return{className:"status-exception",icon:"mdi:alert-circle"};case"notfound":case"expired":return{className:"status-unknown",icon:"mdi:help-circle"};default:return{className:"status-default",icon:"mdi:information-outline"}}}(i?"delivered":t.delivery_status);e.push(I`
+      `);const i=!e.delivery_status&&!!e.delivered_date;if(!1!==this._config?.show_status&&(e.status||i)){const{className:r,icon:s}=function(e){switch((e??"").toLowerCase()){case"delivered":return{className:"status-delivered",icon:"mdi:check-circle"};case"out_for_delivery":return{className:"status-out-for-delivery",icon:"mdi:truck-delivery"};case"transit":case"pickup":return{className:"status-transit",icon:"mdi:truck-fast"};case"pending":case"inforeceived":return{className:"status-pending",icon:"mdi:clock-outline"};case"exception":case"undelivered":return{className:"status-exception",icon:"mdi:alert-circle"};case"notfound":case"expired":return{className:"status-unknown",icon:"mdi:help-circle"};default:return{className:"status-default",icon:"mdi:information-outline"}}}(i?"delivered":e.delivery_status);t.push(I`
         <div class="package-detail">
-          <span class="status-chip ${s}">
-            <ha-icon icon=${r}></ha-icon>
-            <span>${i?"Delivered":t.status}</span>
+          <span class="status-chip ${r}">
+            <ha-icon icon=${s}></ha-icon>
+            <span>${i?"Delivered":e.status}</span>
           </span>
         </div>
-      `)}if(!1!==this.config?.show_estimated_delivery&&t.estimated_delivery){const i=(t.estimated_delivery_source??"").toLowerCase(),s=!1!==this.config?.show_delivery_source&&("email"===i||"carrier"===i);e.push(I`
+      `)}if(!1!==this._config?.show_estimated_delivery&&e.estimated_delivery){const i=(e.estimated_delivery_source??"").toLowerCase(),r=!1!==this._config?.show_delivery_source&&("email"===i||"carrier"===i);t.push(I`
         <div class="package-detail">
           <ha-icon icon="mdi:calendar-clock"></ha-icon>
           <span class="package-detail-label">Est. delivery:</span>
           <span class="package-detail-value">
-            ${vt(t.estimated_delivery)}
-            ${s?I`<span class="delivery-source">from ${i}</span>`:""}
+            ${_e(e.estimated_delivery)}
+            ${r?I`<span class="delivery-source">from ${i}</span>`:""}
           </span>
         </div>
-      `)}!1!==this.config?.show_delivered&&t.delivered_date&&e.push(I`
+      `)}!1!==this._config?.show_delivered&&e.delivered_date&&t.push(I`
         <div class="package-detail">
           <ha-icon icon="mdi:calendar-check"></ha-icon>
           <span class="package-detail-label">Delivered:</span>
-          <span class="package-detail-value">${vt(t.delivered_date)}</span>
+          <span class="package-detail-value">${_e(e.delivered_date)}</span>
         </div>
-      `),!1!==this.config?.show_dates&&t.status_updated&&e.push(I`
+      `),!1!==this._config?.show_dates&&e.status_updated&&t.push(I`
         <div class="package-detail">
           <ha-icon icon="mdi:update"></ha-icon>
           <span class="package-detail-label">Updated:</span>
-          <span class="package-detail-value">${gt(t.status_updated)}</span>
+          <span class="package-detail-value">${me(e.status_updated)}</span>
         </div>
-      `);const s="manual"===t.source||"manual_entry"===t.retailer_code;return!1!==this.config?.show_email_date&&t.first_seen&&!s&&e.push(I`
+      `);const r="manual"===e.source||"manual_entry"===e.retailer_code;return!1!==this._config?.show_email_date&&e.first_seen&&!r&&t.push(I`
         <div class="package-detail">
           <ha-icon icon="mdi:email-outline"></ha-icon>
           <span class="package-detail-label">Email:</span>
-          <span class="package-detail-value">${function(t){const e=/(Z|[+-]\d{2}:?\d{2})$/i.test(t.trim()),i=new Date(e?t:`${t.trim()}Z`);if(!Number.isFinite(i.getTime()))return t;const s=new Date;return i.toLocaleDateString(void 0,{month:"short",day:"numeric",year:i.getFullYear()!==s.getFullYear()?"numeric":void 0})}(t.first_seen)}</span>
+          <span class="package-detail-value">${function(e){const t=/(Z|[+-]\d{2}:?\d{2})$/i.test(e.trim()),i=new Date(t?e:`${e.trim()}Z`);if(!Number.isFinite(i.getTime()))return e;const r=new Date;return i.toLocaleDateString(void 0,{month:"short",day:"numeric",year:i.getFullYear()!==r.getFullYear()?"numeric":void 0})}(e.first_seen)}</span>
         </div>
-      `),!1!==this.config?.show_origin&&t.origin&&"Unknown"!==t.origin&&e.push(I`
+      `),!1!==this._config?.show_origin&&e.origin&&"Unknown"!==e.origin&&t.push(I`
         <div class="package-detail">
           <ha-icon icon="mdi:store"></ha-icon>
           <span class="package-detail-label">Origin:</span>
-          <span class="package-detail-value">${t.origin}</span>
+          <span class="package-detail-value">${e.origin}</span>
         </div>
-      `),0===e.length?I``:I`
+      `),0===t.length?I``:I`
       <div class="package-details">
-        ${e}
+        ${t}
       </div>
     `}_renderEmptyState(){return I`
       <div class="empty-state">
@@ -954,12 +667,12 @@ function t(t,e,i,s){var r,a=arguments.length,o=a<3?e:null===s?s=Object.getOwnPro
           When you have packages to track, they will appear here.
         </div>
       </div>
-    `}_renderFooter(t){return t.last_update?I`
+    `}_renderFooter(e){return e.last_update?I`
       <div class="card-footer">
         <ha-icon icon="mdi:update"></ha-icon>
-        <span>Last synced: ${gt(t.last_update)}</span>
+        <span>Last synced: ${me(e.last_update)}</span>
       </div>
-    `:I``}_renderError(t){return I`
+    `:I``}_renderError(e){return I`
       <ha-card>
         <div class="card-header">
           <div class="card-header-content">
@@ -970,17 +683,17 @@ function t(t,e,i,s){var r,a=arguments.length,o=a<3?e:null===s?s=Object.getOwnPro
         <div class="card-content">
           <div class="empty-state">
             <ha-icon icon="mdi:alert-circle-outline"></ha-icon>
-            <div class="empty-state-title">${t}</div>
+            <div class="empty-state-title">${e}</div>
           </div>
         </div>
       </ha-card>
-    `}async _handleCopy(t){await async function(t){try{if(navigator.clipboard&&window.isSecureContext)return await navigator.clipboard.writeText(t),!0;{const e=document.createElement("textarea");e.value=t,e.style.position="fixed",e.style.left="-999999px",e.style.top="-999999px",document.body.appendChild(e),e.focus(),e.select();const i=document.execCommand("copy");return e.remove(),i}}catch(t){return console.error("Failed to copy text:",t),!1}}(t)&&this._notify(`Copied ${t} to clipboard`)}_renderAddDialog(){if(!this.showAddDialog)return I``;return I`
+    `}async _handleCopy(e){await async function(e){try{if(navigator.clipboard&&window.isSecureContext)return await navigator.clipboard.writeText(e),!0;{const t=document.createElement("textarea");t.value=e,t.style.position="fixed",t.style.left="-999999px",t.style.top="-999999px",document.body.appendChild(t),t.focus(),t.select();const i=document.execCommand("copy");return t.remove(),i}}catch(e){return console.error("Failed to copy text:",e),!1}}(e)&&this._notify(`Copied ${e} to clipboard`)}_renderAddDialog(){if(!this.showAddDialog)return I``;return I`
       <ha-dialog
         open
-        heading="Add tracking number"
+        header-title="Add tracking number"
         @closed=${this._handleDialogClosed}
       >
-        <div class="dialog-content" slot="content">
+        <div class="dialog-content">
           <div class="dialog-fields">
             <div class="dialog-field">
               <label for="manual-tracking-number">
@@ -993,20 +706,21 @@ function t(t,e,i,s){var r,a=arguments.length,o=a<3?e:null===s?s=Object.getOwnPro
                 .value=${this.addForm.tracking_number}
                 placeholder="e.g. 1Z9999999999999999"
                 required
-                @input=${t=>this._handleFormInput(t,"tracking_number")}
+                autofocus
+                @input=${e=>this._handleFormInput(e,"tracking_number")}
               />
               <div class="field-helper">Required</div>
             </div>
-            ${[{key:"link",label:"Tracking link",placeholder:"https://example.com/track"},{key:"carrier",label:"Carrier",placeholder:"UPS, USPS, FedEx…"},{key:"origin",label:"Origin",placeholder:"Retailer or sender"},{key:"status",label:"Status",placeholder:"Out for delivery"}].map(({key:t,label:e,placeholder:i})=>I`
+            ${[{key:"link",label:"Tracking link",placeholder:"https://example.com/track"},{key:"carrier",label:"Carrier",placeholder:"UPS, USPS, FedEx…"},{key:"origin",label:"Origin",placeholder:"Retailer or sender"},{key:"status",label:"Status",placeholder:"Out for delivery"}].map(({key:e,label:t,placeholder:i})=>I`
                 <div class="dialog-field">
-                  <label for="manual-${t}">${e}</label>
+                  <label for="manual-${e}">${t}</label>
                   <input
-                    id="manual-${t}"
-                    name=${t}
+                    id="manual-${e}"
+                    name=${e}
                     class="dialog-input"
-                    .value=${this.addForm[t]}
+                    .value=${this.addForm[e]}
                     placeholder=${i??""}
-                    @input=${e=>this._handleFormInput(e,t)}
+                    @input=${t=>this._handleFormInput(t,e)}
                   />
                   <div class="field-helper">Optional</div>
                 </div>
@@ -1017,21 +731,20 @@ function t(t,e,i,s){var r,a=arguments.length,o=a<3?e:null===s?s=Object.getOwnPro
           </div>
           ${this.addFormError?I`<div class="dialog-error">${this.addFormError}</div>`:""}
         </div>
-        <mwc-button
-          slot="secondaryAction"
-          @click=${this._closeAddDialog}
-          ?disabled=${this.isSubmitting}
-        >
-          Cancel
-        </mwc-button>
-        <mwc-button
-          slot="primaryAction"
-          @click=${this._submitManualEntry}
-          ?disabled=${this.isSubmitting||!this.addForm.tracking_number.trim()}
-          raised
-        >
-          ${this.isSubmitting?"Saving…":"Add"}
-        </mwc-button>
+        <div class="dialog-actions" slot="footer">
+          <ha-button
+            appearance="plain"
+            @click=${this._closeAddDialog}
+            ?disabled=${this.isSubmitting}
+          >
+            Cancel
+          </ha-button>
+          <ha-button
+            @click=${this._submitManualEntry}
+            ?disabled=${this.isSubmitting||!this.addForm.tracking_number.trim()}
+          >
+            ${this.isSubmitting?"Saving…":"Add"}
+          </ha-button>
+        </div>
       </ha-dialog>
-    `}_handleFormInput(t,e){const i=t.target.value??"";this.addForm={...this.addForm,[e]:i}}_openAddDialog(){this.addForm={tracking_number:"",link:"",carrier:"",origin:"",status:""},this.addFormError=void 0,this.showAddDialog=!0,this.updateComplete.then(()=>{const t=this.renderRoot.querySelector("#manual-tracking-number");t?.focus?.()})}_closeAddDialog(){this.isSubmitting||(this.showAddDialog=!1)}_handleDialogClosed(){this.showAddDialog=!1}async _submitManualEntry(){if(!this.hass||!this.config)return;const t=this.addForm.tracking_number.trim(),e=this.renderRoot.querySelector("#manual-tracking-number");if(!t)return this.addFormError="Tracking number is required.",e?.setCustomValidity?.("Tracking number is required"),void e?.reportValidity?.();e?.setCustomValidity?.(""),e?.reportValidity?.(),this.isSubmitting=!0,this.addFormError=void 0;const i={entity_id:this.config.entity,tracking_number:t};["link","carrier","origin","status"].forEach(t=>{const e=this.addForm[t].trim();e&&(i[t]=e)});try{await this.hass.callService("tracking_numbers","add_manual_tracking_number",i),this._notify("Manual tracking number added"),this.showAddDialog=!1}catch(t){const e=t?.message||"Failed to add tracking number";this.addFormError=e,this._notify(e,!0)}finally{this.isSubmitting=!1}}_notify(t,e=!1){const i=new CustomEvent("hass-notification",{detail:{message:t,duration:2500,type:e?"error":"info"},bubbles:!0,composed:!0});this.dispatchEvent(i)}async _handleRemove(t){if(!this.hass||!this.config)return;const e=t.tracking_number;if(!this.removingTracking[e]){this.removingTracking={...this.removingTracking,[e]:!0};try{await this.hass.callService("tracking_numbers","remove_tracking_number",{entity_id:this.config.entity,tracking_number:e}),this._notify(`Removed ${e}`)}catch(t){const e=t?.message||"Failed to remove tracking number";this._notify(e,!0)}finally{const{[e]:t,...i}=this.removingTracking;this.removingTracking=i}}}};wt.styles=ut,t([ht({attribute:!1})],wt.prototype,"hass",void 0),t([pt()],wt.prototype,"config",void 0),t([pt()],wt.prototype,"showAddDialog",void 0),t([pt()],wt.prototype,"isSubmitting",void 0),t([pt()],wt.prototype,"addFormError",void 0),t([pt()],wt.prototype,"addForm",void 0),t([pt()],wt.prototype,"removingTracking",void 0),wt=t([ct("tracking-number-card")],wt),window.customCards=window.customCards||[],window.customCards.push({type:"tracking-number-card",name:"Tracking Number Card",description:"A modern card for displaying tracking numbers with clickable links",preview:!0,configurable:!0,documentationURL:"https://github.com/ljmerza/tracking-number-card"});export{wt as TrackingNumberCard};
-//# sourceMappingURL=tracking-number-card.js.map
+    `}_handleFormInput(e,t){const i=e.target.value??"";this.addForm={...this.addForm,[t]:i}}_openAddDialog(){this.addForm={tracking_number:"",link:"",carrier:"",origin:"",status:""},this.addFormError=void 0,this.showAddDialog=!0,this.updateComplete.then(()=>{const e=this.renderRoot.querySelector("#manual-tracking-number");e?.focus?.()})}_closeAddDialog(){this.isSubmitting||(this.showAddDialog=!1)}_handleDialogClosed(){this.showAddDialog=!1}async _submitManualEntry(){if(!this.hass||!this._config)return;const e=this.addForm.tracking_number.trim(),t=this.renderRoot.querySelector("#manual-tracking-number");if(!e)return this.addFormError="Tracking number is required.",t?.setCustomValidity?.("Tracking number is required"),void t?.reportValidity?.();t?.setCustomValidity?.(""),t?.reportValidity?.(),this.isSubmitting=!0,this.addFormError=void 0;const i={entity_id:this._config.entity,tracking_number:e};["link","carrier","origin","status"].forEach(e=>{const t=this.addForm[e].trim();t&&(i[e]=t)});try{await this.hass.callService("tracking_numbers","add_manual_tracking_number",i),this._notify("Manual tracking number added"),this.showAddDialog=!1}catch(e){const t=e?.message||"Failed to add tracking number";this.addFormError=t,this._notify(t,!0)}finally{this.isSubmitting=!1}}_notify(e,t=!1){const i=new CustomEvent("hass-notification",{detail:{message:e,duration:2500,type:t?"error":"info"},bubbles:!0,composed:!0});this.dispatchEvent(i)}async _handleRemove(e){if(!this.hass||!this._config)return;const t=e.tracking_number;if(!this.removingTracking[t]){this.removingTracking={...this.removingTracking,[t]:!0};try{await this.hass.callService("tracking_numbers","remove_tracking_number",{entity_id:this._config.entity,tracking_number:t}),this._notify(`Removed ${t}`)}catch(e){const t=e?.message||"Failed to remove tracking number";this._notify(t,!0)}finally{const e={...this.removingTracking};delete e[t],this.removingTracking=e}}}};e([he({attribute:!1})],Ae.prototype,"hass",void 0),e([pe()],Ae.prototype,"_config",void 0),e([pe()],Ae.prototype,"showAddDialog",void 0),e([pe()],Ae.prototype,"isSubmitting",void 0),e([pe()],Ae.prototype,"addFormError",void 0),e([pe()],Ae.prototype,"addForm",void 0),e([pe()],Ae.prototype,"removingTracking",void 0),Ae=e([ce("tracking-number-card")],Ae),window.customCards=window.customCards??[],window.customCards.push({type:"tracking-number-card",name:"Tracking Number Card",description:"A modern card for displaying tracking numbers with clickable links",preview:!0,documentationURL:"https://github.com/ljmerza/tracking-number-card"});export{Ae as TrackingNumberCard};
