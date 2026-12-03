@@ -1,19 +1,33 @@
-declare global {
-  interface HTMLElementTagNameMap {
-    'tracking-number-card': TrackingNumberCard;
-    'tracking-number-card-editor': TrackingNumberCardEditor;
-  }
-}
+import type {
+  HassEntities,
+  HassConfig,
+  Auth,
+  Connection,
+  HassServices,
+} from 'home-assistant-js-websocket';
+import type { LovelaceCardConfig } from './lovelace';
 
-export interface LovelaceCardConfig {
-  type: string;
-  [key: string]: any;
-}
+export type { LovelaceCardConfig };
 
-export interface LovelaceCard extends HTMLElement {
-  hass?: HomeAssistant;
-  setConfig(config: LovelaceCardConfig): void;
-  getCardSize?(): number;
+/** Subset of HA's `hass` object that cards rely on. Extend as needed; not a promised HA API. */
+export interface HomeAssistant {
+  auth: Auth;
+  connection: Connection;
+  states: HassEntities;
+  services: HassServices;
+  config: HassConfig;
+  language: string;
+  themes: { darkMode?: boolean } & Record<string, unknown>;
+  callService(
+    domain: string,
+    service: string,
+    data?: Record<string, unknown>,
+    target?: Record<string, unknown>,
+  ): Promise<unknown>;
+  callWS<T>(msg: { type: string } & Record<string, unknown>): Promise<T>;
+  formatEntityState?(stateObj: unknown, state?: string): string;
+  formatEntityName?(stateObj: unknown, ...args: unknown[]): string;
+  localize(key: string, ...args: unknown[]): string;
 }
 
 export interface TrackingNumberCardConfig extends LovelaceCardConfig {
@@ -64,31 +78,4 @@ export interface EntityAttributes {
   last_update: string;
   icon: string;
   friendly_name: string;
-}
-
-export interface HomeAssistant {
-  states: {
-    [entity_id: string]: {
-      state: string;
-      attributes: any;
-      entity_id: string;
-      last_changed: string;
-      last_updated: string;
-    };
-  };
-  callService: (domain: string, service: string, serviceData?: any) => Promise<void>;
-  callWS: (msg: any) => Promise<any>;
-  // Add other properties as needed
-}
-
-export interface TrackingNumberCard extends LovelaceCard {
-  hass?: HomeAssistant;
-  config?: TrackingNumberCardConfig;
-  setConfig(config: TrackingNumberCardConfig): void;
-}
-
-export interface TrackingNumberCardEditor extends HTMLElement {
-  hass?: HomeAssistant;
-  config?: TrackingNumberCardConfig;
-  setConfig(config: TrackingNumberCardConfig): void;
 }

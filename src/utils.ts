@@ -194,8 +194,8 @@ export function sortPackages(
   };
 
   const sorted = [...packages].sort((a, b) => {
-    let compareA: any;
-    let compareB: any;
+    let compareA: number | string;
+    let compareB: number | string;
 
     switch (sortBy) {
       case 'first_seen':
