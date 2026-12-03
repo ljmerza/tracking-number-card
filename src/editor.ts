@@ -1,5 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
-import { customElement, property, state } from 'lit/decorators.js';
+import { property, state } from 'lit/decorators.js';
 import type { HomeAssistant, TrackingNumberCardConfig } from './types';
 import { ENTITY_SUFFIX, getTrackingNumberEntities } from './utils';
 
@@ -135,7 +135,6 @@ function buildSchema(entityIds: string[]): FormSchemaItem[] {
  * Custom editor (not getConfigForm) because the entity list is computed from `hass`
  * (sensors ending in `_tracking_numbers`) and a warning is shown when none exist.
  */
-@customElement('tracking-number-card-editor')
 export class TrackingNumberCardEditor extends LitElement {
   @property({ attribute: false }) public hass?: HomeAssistant;
   @state() private _config?: TrackingNumberCardConfig;
@@ -259,6 +258,10 @@ export class TrackingNumberCardEditor extends LitElement {
       }),
     );
   }
+}
+
+if (!customElements.get('tracking-number-card-editor')) {
+  customElements.define('tracking-number-card-editor', TrackingNumberCardEditor);
 }
 
 declare global {

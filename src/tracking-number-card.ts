@@ -1,5 +1,5 @@
 import { LitElement, html, TemplateResult } from 'lit';
-import { customElement, property, state } from 'lit/decorators.js';
+import { property, state } from 'lit/decorators.js';
 import { styles } from './styles';
 import type {
   TrackingNumberCardConfig,
@@ -27,7 +27,6 @@ console.info(
   'color: #039be5; background: white; font-weight: bold; padding: 2px 4px; border-radius: 0 3px 3px 0;'
 );
 
-@customElement('tracking-number-card')
 export class TrackingNumberCard extends LitElement {
   public static override styles = styles;
 
@@ -658,15 +657,21 @@ export class TrackingNumberCard extends LitElement {
   }
 }
 
-// Register the card with Home Assistant
+// Register the card with Home Assistant (guarded in case the bundle is loaded twice)
+if (!customElements.get('tracking-number-card')) {
+  customElements.define('tracking-number-card', TrackingNumberCard);
+}
+
 window.customCards = window.customCards ?? [];
-window.customCards.push({
-  type: 'tracking-number-card',
-  name: 'Tracking Number Card',
-  description: 'A modern card for displaying tracking numbers with clickable links',
-  preview: true,
-  documentationURL: 'https://github.com/ljmerza/tracking-number-card'
-});
+if (!window.customCards.some((card) => card.type === 'tracking-number-card')) {
+  window.customCards.push({
+    type: 'tracking-number-card',
+    name: 'Tracking Number Card',
+    description: 'A modern card for displaying tracking numbers with clickable links',
+    preview: true,
+    documentationURL: 'https://github.com/ljmerza/tracking-number-card'
+  });
+}
 
 declare global {
   interface HTMLElementTagNameMap {
