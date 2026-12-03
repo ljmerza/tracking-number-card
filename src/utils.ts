@@ -45,19 +45,6 @@ export function formatRelativeTime(dateString: string): string {
 }
 
 /**
- * Format a date string to a readable format
- */
-export function formatDateTime(dateString: string): string {
-  const date = new Date(dateString);
-  return date.toLocaleString(undefined, {
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit'
-  });
-}
-
-/**
  * Parse a date string, treating date-only values (e.g. "2026-07-10") as a
  * local calendar date. `new Date('YYYY-MM-DD')` parses as UTC midnight, which
  * lands on the previous day in timezones west of UTC.
