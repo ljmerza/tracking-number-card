@@ -391,6 +391,7 @@ export const styles = css`
   }
 
   .dialog-input {
+    box-sizing: border-box;
     width: 100%;
     padding: 8px 12px;
     border-radius: 6px;
