@@ -2,23 +2,39 @@ name: CI
 
 on:
   push:
+    branches: [main, master]
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
-  build:
+  check:
+    name: Typecheck, lint, build
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v5
+      # npm ci + npm run lint
+      - uses: ljmerza/misc-actions/actions/eslint@v2
         with:
-          node-version: "lts/*"
-          cache: "npm"
+          node-version: "24"
+          working-directory: "."
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
 
-      - name: Run build
-        run: npm run build
+      - uses: ljmerza/misc-actions/actions/npm-build@v2
+        with:
+          node-version: "24"
+          pack: "false"
+
+      # dist/ is committed (HA bind-mounts the repo and HACS falls back to it),
+      # so the committed bundle must match the source.
+      - name: Committed dist is up to date
+        run: git diff --exit-code -- dist/

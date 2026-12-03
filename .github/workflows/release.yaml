@@ -3,41 +3,34 @@ name: Release
 on:
   push:
     tags:
-      - "[0-9]+.[0-9]+.[0-9]+"
       - "v[0-9]+.[0-9]+.[0-9]+"
+      - "[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write
 
 jobs:
-  build-and-release:
+  release:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v5
+      - uses: actions/checkout@v6
+
+      # Fails if the tag doesn't match package.json's version. No npm cache on release builds.
+      - uses: ljmerza/misc-actions/actions/npm-build@v2
         with:
-          fetch-depth: 0
+          node-version: "24"
+          expected-version: ${{ github.ref_name }}
+          cache: "false"
+          pack: "false"
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v5
+      - uses: actions/upload-artifact@v7
         with:
-          node-version: "lts/*"
-          cache: "npm"
+          name: dist
+          path: dist/tracking-number-card.js
+          if-no-files-found: error
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build distribution
-        run: npm run build
-
-      - name: Prepare release artifacts
-        run: |
-          mkdir -p release
-          cp dist/tracking-number-card.js release/
-          cp dist/tracking-number-card.js.map release/
-          gzip -9 -k -c dist/tracking-number-card.js > release/tracking-number-card.js.gz
-
-      - name: Publish GitHub release
-        uses: softprops/action-gh-release@v3
+      - uses: ljmerza/misc-actions/actions/github-release@v2
         with:
-          files: release/*
-          generate_release_notes: true
+          tag: ${{ github.ref_name }}
+          artifact-name: dist
+          github-token: ${{ secrets.GITHUB_TOKEN }}
