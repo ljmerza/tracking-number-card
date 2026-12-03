@@ -1,20 +1,21 @@
 import { LitElement, html, TemplateResult } from 'lit';
-import { customElement, property, state } from 'lit/decorators.js';
+import { property, state } from 'lit/decorators.js';
 import { styles } from './styles';
-import {
+import type {
   TrackingNumberCardConfig,
   HomeAssistant,
   Package,
   EntityAttributes
 } from './types';
+import type { LovelaceGridOptions } from './lovelace';
 import {
   formatRelativeTime,
-  formatDateTime,
   formatDate,
   formatUtcDate,
   sortPackages,
   copyToClipboard,
   getCarrierIcon,
+  getTrackingNumberEntities,
   getStatusMeta
 } from './utils';
 import './editor';
@@ -26,12 +27,11 @@ console.info(
   'color: #039be5; background: white; font-weight: bold; padding: 2px 4px; border-radius: 0 3px 3px 0;'
 );
 
-@customElement('tracking-number-card')
 export class TrackingNumberCard extends LitElement {
   public static override styles = styles;
 
   @property({ attribute: false }) public hass?: HomeAssistant;
-  @state() private config?: TrackingNumberCardConfig;
+  @state() private _config?: TrackingNumberCardConfig;
   @state() private showAddDialog = false;
   @state() private isSubmitting = false;
   @state() private addFormError?: string;
@@ -55,7 +55,7 @@ export class TrackingNumberCard extends LitElement {
       normalizedConfig.sort_by = 'first_seen';
     }
 
-    this.config = {
+    this._config = {
       show_summary: true,
       show_carrier: true,
       show_origin: true,
@@ -76,14 +76,22 @@ export class TrackingNumberCard extends LitElement {
     return 3;
   }
 
+  public getGridOptions(): LovelaceGridOptions {
+    return { columns: 12, min_columns: 6 };
+  }
+
   public static getConfigElement(): HTMLElement {
     return document.createElement('tracking-number-card-editor');
   }
 
-  public static getStubConfig(): TrackingNumberCardConfig {
+  public static getStubConfig(hass?: HomeAssistant): TrackingNumberCardConfig {
+    const states = hass?.states ?? {};
+    const entity =
+      getTrackingNumberEntities(states)[0] ??
+      (states['sensor.tracking_numbers'] ? 'sensor.tracking_numbers' : '');
     return {
       type: 'custom:tracking-number-card',
-      entity: '',
+      entity,
       show_summary: true,
       show_carrier: true,
       show_origin: true,
@@ -100,36 +108,36 @@ export class TrackingNumberCard extends LitElement {
   }
 
   protected override render(): TemplateResult {
-    if (!this.config || !this.hass) {
+    if (!this._config || !this.hass) {
       return html``;
     }
 
-    const entityState = this.hass.states[this.config.entity];
+    const entityState = this.hass.states[this._config.entity];
     if (!entityState) {
       return this._renderError('Entity not found');
     }
 
     const attributes = entityState.attributes as EntityAttributes;
     const packages = attributes.packages || [];
-    const rawSortBy = this.config.sort_by as string | undefined;
+    const rawSortBy = this._config.sort_by as string | undefined;
     const sortBy = rawSortBy === 'last_updated'
       ? 'first_seen'
       : rawSortBy ?? 'first_seen';
-    const sortDirection = this.config.sort_direction ?? 'desc';
+    const sortDirection = this._config.sort_direction ?? 'desc';
     const sortedPackages = sortPackages(
       packages,
       sortBy,
       sortDirection
     );
 
-    const displayPackages = this.config.max_items
-      ? sortedPackages.slice(0, this.config.max_items)
+    const displayPackages = this._config.max_items
+      ? sortedPackages.slice(0, this._config.max_items)
       : sortedPackages;
 
     return html`
       <ha-card>
         ${this._renderHeader(attributes)}
-        ${this.config.show_summary ? this._renderSummary(attributes) : ''}
+        ${this._config.show_summary ? this._renderSummary(attributes) : ''}
         <div class="card-content">
           ${displayPackages.length > 0
             ? this._renderPackageList(displayPackages)
@@ -142,7 +150,7 @@ export class TrackingNumberCard extends LitElement {
   }
 
   private _renderHeader(attributes: EntityAttributes): TemplateResult {
-    const title = this.config?.title || attributes.friendly_name || 'Tracking Numbers';
+    const title = this._config?.title || attributes.friendly_name || 'Tracking Numbers';
     const count = attributes.count || 0;
     const icon = attributes.icon || 'mdi:package-variant-closed';
 
@@ -251,7 +259,7 @@ export class TrackingNumberCard extends LitElement {
   private _renderPackageDetails(pkg: Package): TemplateResult {
     const details: TemplateResult[] = [];
 
-    if (this._isOrderOnly(pkg) && this.config?.show_carrier !== false) {
+    if (this._isOrderOnly(pkg) && this._config?.show_carrier !== false) {
       // Shipped without tracking: the header is the order, so there's no real carrier to show
       details.push(html`
         <div class="package-detail">
@@ -260,7 +268,7 @@ export class TrackingNumberCard extends LitElement {
           <span class="package-detail-value">none</span>
         </div>
       `);
-    } else if (!this._isOrderOnly(pkg) && this.config?.show_carrier) {
+    } else if (!this._isOrderOnly(pkg) && this._config?.show_carrier) {
       details.push(html`
         <div class="package-detail">
           <ha-icon .icon=${getCarrierIcon(pkg.carrier)}></ha-icon>
@@ -272,7 +280,7 @@ export class TrackingNumberCard extends LitElement {
 
     // Retailer order; order-only entries already show it as the tracking number
     if (
-      this.config?.show_order !== false &&
+      this._config?.show_order !== false &&
       pkg.order_number &&
       pkg.order_number !== pkg.tracking_number
     ) {
@@ -299,7 +307,7 @@ export class TrackingNumberCard extends LitElement {
     // A real delivery_status always wins; otherwise a "Delivered" email
     // (delivered_date) gets the same chip as delivery_status "delivered".
     const deliveredFromEmail = !pkg.delivery_status && !!pkg.delivered_date;
-    if (this.config?.show_status !== false && (pkg.status || deliveredFromEmail)) {
+    if (this._config?.show_status !== false && (pkg.status || deliveredFromEmail)) {
       const { className, icon } = getStatusMeta(
         deliveredFromEmail ? 'delivered' : pkg.delivery_status
       );
@@ -313,10 +321,10 @@ export class TrackingNumberCard extends LitElement {
       `);
     }
 
-    if (this.config?.show_estimated_delivery !== false && pkg.estimated_delivery) {
+    if (this._config?.show_estimated_delivery !== false && pkg.estimated_delivery) {
       const source = (pkg.estimated_delivery_source ?? '').toLowerCase();
       const showSource =
-        this.config?.show_delivery_source !== false &&
+        this._config?.show_delivery_source !== false &&
         (source === 'email' || source === 'carrier');
       details.push(html`
         <div class="package-detail">
@@ -332,7 +340,7 @@ export class TrackingNumberCard extends LitElement {
       `);
     }
 
-    if (this.config?.show_delivered !== false && pkg.delivered_date) {
+    if (this._config?.show_delivered !== false && pkg.delivered_date) {
       details.push(html`
         <div class="package-detail">
           <ha-icon icon="mdi:calendar-check"></ha-icon>
@@ -342,7 +350,7 @@ export class TrackingNumberCard extends LitElement {
       `);
     }
 
-    if (this.config?.show_dates !== false && pkg.status_updated) {
+    if (this._config?.show_dates !== false && pkg.status_updated) {
       details.push(html`
         <div class="package-detail">
           <ha-icon icon="mdi:update"></ha-icon>
@@ -354,7 +362,7 @@ export class TrackingNumberCard extends LitElement {
 
     // first_seen is the earliest email about the package; manual entries have no email
     const isManual = pkg.source === 'manual' || pkg.retailer_code === 'manual_entry';
-    if (this.config?.show_email_date !== false && pkg.first_seen && !isManual) {
+    if (this._config?.show_email_date !== false && pkg.first_seen && !isManual) {
       details.push(html`
         <div class="package-detail">
           <ha-icon icon="mdi:email-outline"></ha-icon>
@@ -364,7 +372,7 @@ export class TrackingNumberCard extends LitElement {
       `);
     }
 
-    if (this.config?.show_origin !== false && pkg.origin && pkg.origin !== 'Unknown') {
+    if (this._config?.show_origin !== false && pkg.origin && pkg.origin !== 'Unknown') {
       details.push(html`
         <div class="package-detail">
           <ha-icon icon="mdi:store"></ha-icon>
@@ -455,10 +463,10 @@ export class TrackingNumberCard extends LitElement {
     return html`
       <ha-dialog
         open
-        heading="Add tracking number"
+        header-title="Add tracking number"
         @closed=${this._handleDialogClosed}
       >
-        <div class="dialog-content" slot="content">
+        <div class="dialog-content">
           <div class="dialog-fields">
             <div class="dialog-field">
               <label for="manual-tracking-number">
@@ -471,6 +479,7 @@ export class TrackingNumberCard extends LitElement {
                 .value=${this.addForm.tracking_number}
                 placeholder="e.g. 1Z9999999999999999"
                 required
+                autofocus
                 @input=${(ev: Event) => this._handleFormInput(ev, 'tracking_number')}
               />
               <div class="field-helper">Required</div>
@@ -499,23 +508,23 @@ export class TrackingNumberCard extends LitElement {
             ? html`<div class="dialog-error">${this.addFormError}</div>`
             : ''}
         </div>
-        <mwc-button
-          slot="secondaryAction"
-          @click=${this._closeAddDialog}
-          ?disabled=${this.isSubmitting}
-        >
-          Cancel
-        </mwc-button>
-        <mwc-button
-          slot="primaryAction"
-          @click=${this._submitManualEntry}
-          ?disabled=${
-            this.isSubmitting || !this.addForm.tracking_number.trim()
-          }
-          raised
-        >
-          ${this.isSubmitting ? 'Saving…' : 'Add'}
-        </mwc-button>
+        <div class="dialog-actions" slot="footer">
+          <ha-button
+            appearance="plain"
+            @click=${this._closeAddDialog}
+            ?disabled=${this.isSubmitting}
+          >
+            Cancel
+          </ha-button>
+          <ha-button
+            @click=${this._submitManualEntry}
+            ?disabled=${
+              this.isSubmitting || !this.addForm.tracking_number.trim()
+            }
+          >
+            ${this.isSubmitting ? 'Saving…' : 'Add'}
+          </ha-button>
+        </div>
       </ha-dialog>
     `;
   }
@@ -558,7 +567,7 @@ export class TrackingNumberCard extends LitElement {
   }
 
   private async _submitManualEntry(): Promise<void> {
-    if (!this.hass || !this.config) {
+    if (!this.hass || !this._config) {
       return;
     }
 
@@ -579,7 +588,7 @@ export class TrackingNumberCard extends LitElement {
     this.addFormError = undefined;
 
     const payload: Record<string, string> = {
-      entity_id: this.config.entity,
+      entity_id: this._config.entity,
       tracking_number: trackingNumber
     };
 
@@ -618,7 +627,7 @@ export class TrackingNumberCard extends LitElement {
   }
 
   private async _handleRemove(pkg: Package): Promise<void> {
-    if (!this.hass || !this.config) {
+    if (!this.hass || !this._config) {
       return;
     }
 
@@ -633,7 +642,7 @@ export class TrackingNumberCard extends LitElement {
 
     try {
       await this.hass.callService('tracking_numbers', 'remove_tracking_number', {
-        entity_id: this.config.entity,
+        entity_id: this._config.entity,
         tracking_number: trackingNumber
       });
       this._notify(`Removed ${trackingNumber}`);
@@ -641,19 +650,31 @@ export class TrackingNumberCard extends LitElement {
       const message = (error as Error)?.message || 'Failed to remove tracking number';
       this._notify(message, true);
     } finally {
-      const { [trackingNumber]: _, ...rest } = this.removingTracking;
+      const rest = { ...this.removingTracking };
+      delete rest[trackingNumber];
       this.removingTracking = rest;
     }
   }
 }
 
-// Register the card with Home Assistant
-(window as any).customCards = (window as any).customCards || [];
-(window as any).customCards.push({
-  type: 'tracking-number-card',
-  name: 'Tracking Number Card',
-  description: 'A modern card for displaying tracking numbers with clickable links',
-  preview: true,
-  configurable: true,
-  documentationURL: 'https://github.com/ljmerza/tracking-number-card'
-});
+// Register the card with Home Assistant (guarded in case the bundle is loaded twice)
+if (!customElements.get('tracking-number-card')) {
+  customElements.define('tracking-number-card', TrackingNumberCard);
+}
+
+window.customCards = window.customCards ?? [];
+if (!window.customCards.some((card) => card.type === 'tracking-number-card')) {
+  window.customCards.push({
+    type: 'tracking-number-card',
+    name: 'Tracking Number Card',
+    description: 'A modern card for displaying tracking numbers with clickable links',
+    preview: true,
+    documentationURL: 'https://github.com/ljmerza/tracking-number-card'
+  });
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'tracking-number-card': TrackingNumberCard;
+  }
+}

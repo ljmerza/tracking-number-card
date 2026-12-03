@@ -1,8 +1,8 @@
 # Dependencies
 node_modules/
 
-# Build output
-dist/
+# Build output (dist/tracking-number-card.js is committed; watch-mode sourcemaps are not)
+dist/*.map
 
 # TypeScript
 *.tsbuildinfo

@@ -1,13 +1,16 @@
 {
   "name": "tracking-number-card",
-  "version": "4.5.0",
+  "version": "4.6.0",
   "description": "A modern Home Assistant card for displaying tracking numbers with clickable links",
   "type": "module",
   "main": "dist/tracking-number-card.js",
   "scripts": {
     "build": "rollup -c",
     "watch": "rollup -c -w",
-    "dev": "rollup -c -w"
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "format": "prettier --write src",
+    "check": "npm run typecheck && npm run lint && npm run build"
   },
   "keywords": [
     "home-assistant",
@@ -18,16 +21,22 @@
   "repository": "git@github.com:ljmerza/tracking-number-card.git",
   "author": "Leonardo Merza <ljmerza@gmail.com>",
   "license": "MIT",
-  "devDependencies": {
-    "@rollup/plugin-json": "^6.1.0",
-    "@rollup/plugin-node-resolve": "^15.2.3",
-    "@rollup/plugin-terser": "^1.0.0",
-    "@rollup/plugin-typescript": "^11.1.6",
-    "rollup": "^4.9.6",
-    "tslib": "^2.6.2",
-    "typescript": "^5.3.3"
-  },
   "dependencies": {
-    "lit": "^3.1.0"
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-terser": "^1.0.2",
+    "@rollup/plugin-typescript": "^12.3.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-lit": "^2.3.1",
+    "home-assistant-js-websocket": "^9.9.0",
+    "prettier": "^3.10.2",
+    "rollup": "^4.69.3",
+    "tslib": "^2.9.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
   }
 }
