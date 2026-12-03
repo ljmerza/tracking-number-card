@@ -1,8 +1,7 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import type { HomeAssistant, TrackingNumberCardConfig } from './types';
-
-const ENTITY_SUFFIX = '_tracking_numbers';
+import { ENTITY_SUFFIX, getTrackingNumberEntities } from './utils';
 
 interface FormSchemaItem {
   name: string;
@@ -167,7 +166,7 @@ export class TrackingNumberCardEditor extends LitElement {
       return nothing;
     }
 
-    const trackingEntities = this._getTrackingNumberEntities();
+    const trackingEntities = getTrackingNumberEntities(this.hass.states);
     // Keep the configured entity selectable even if it doesn't match the suffix.
     const entityIds =
       this._config.entity && !trackingEntities.includes(this._config.entity)
@@ -201,20 +200,6 @@ export class TrackingNumberCardEditor extends LitElement {
   private _computeLabel = (schema: FormSchemaItem): string => LABELS[schema.name] ?? schema.name;
 
   private _computeHelper = (schema: FormSchemaItem): string => HELPERS[schema.name] ?? '';
-
-  private _getTrackingNumberEntities(): string[] {
-    if (!this.hass) {
-      return [];
-    }
-
-    const states = this.hass.states;
-    const friendlyName = (entityId: string): string =>
-      (states[entityId].attributes.friendly_name as string | undefined) || entityId;
-
-    return Object.keys(states)
-      .filter((entityId) => entityId.startsWith('sensor.') && entityId.endsWith(ENTITY_SUFFIX))
-      .sort((a, b) => friendlyName(a).localeCompare(friendlyName(b)));
-  }
 
   private _formChanged(ev: CustomEvent<{ value: Record<string, unknown> }>): void {
     ev.stopPropagation();

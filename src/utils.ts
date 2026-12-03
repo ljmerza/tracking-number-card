@@ -1,4 +1,19 @@
+import type { HassEntities } from 'home-assistant-js-websocket';
 import { Package } from './types';
+
+export const ENTITY_SUFFIX = '_tracking_numbers';
+
+/**
+ * Sensor entities ending with "_tracking_numbers", sorted by friendly name.
+ */
+export function getTrackingNumberEntities(states: HassEntities): string[] {
+  const friendlyName = (entityId: string): string =>
+    (states[entityId].attributes.friendly_name as string | undefined) || entityId;
+
+  return Object.keys(states)
+    .filter((entityId) => entityId.startsWith('sensor.') && entityId.endsWith(ENTITY_SUFFIX))
+    .sort((a, b) => friendlyName(a).localeCompare(friendlyName(b)));
+}
 
 /**
  * Format a date string to a relative time (e.g., "2 hours ago")

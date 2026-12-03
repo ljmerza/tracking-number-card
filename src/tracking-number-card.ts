@@ -15,6 +15,7 @@ import {
   sortPackages,
   copyToClipboard,
   getCarrierIcon,
+  getTrackingNumberEntities,
   getStatusMeta
 } from './utils';
 import './editor';
@@ -84,10 +85,14 @@ export class TrackingNumberCard extends LitElement {
     return document.createElement('tracking-number-card-editor');
   }
 
-  public static getStubConfig(): TrackingNumberCardConfig {
+  public static getStubConfig(hass?: HomeAssistant): TrackingNumberCardConfig {
+    const states = hass?.states ?? {};
+    const entity =
+      getTrackingNumberEntities(states)[0] ??
+      (states['sensor.tracking_numbers'] ? 'sensor.tracking_numbers' : '');
     return {
       type: 'custom:tracking-number-card',
-      entity: '',
+      entity,
       show_summary: true,
       show_carrier: true,
       show_origin: true,
