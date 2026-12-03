@@ -151,13 +151,7 @@ export class TrackingNumberCardEditor extends LitElement {
   `;
 
   public setConfig(config: TrackingNumberCardConfig): void {
-    const normalizedConfig = { ...config };
-    const sortByValue = normalizedConfig.sort_by as string | undefined;
-    if (!sortByValue || sortByValue === 'last_updated') {
-      normalizedConfig.sort_by = 'first_seen';
-    }
-
-    this._config = normalizedConfig;
+    this._config = { ...config };
   }
 
   protected override render() {
@@ -191,9 +185,18 @@ export class TrackingNumberCardEditor extends LitElement {
     `;
   }
 
-  /** What the form shows: the config plus the display-only sort direction default. */
+  /**
+   * What the form shows: the config plus display-only defaults, so untouched sort options are
+   * never written back. A missing or legacy `last_updated` sort shows as `first_seen`, which is
+   * what the card uses for both.
+   */
   private _formData(config: TrackingNumberCardConfig): Record<string, unknown> {
-    return { ...config, sort_direction: config.sort_direction || 'desc' };
+    const sortBy = config.sort_by as string | undefined;
+    return {
+      ...config,
+      sort_by: !sortBy || sortBy === 'last_updated' ? 'first_seen' : sortBy,
+      sort_direction: config.sort_direction || 'desc',
+    };
   }
 
   private _computeLabel = (schema: FormSchemaItem): string => LABELS[schema.name] ?? schema.name;
